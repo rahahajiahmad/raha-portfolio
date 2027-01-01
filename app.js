@@ -264,7 +264,34 @@ function renderResume(area){
   anchor.style.height = height / 841.8898 * 100 + '%'
   page.append(anchor)
  }
- area.replaceChildren(page)
+ const mobileResume=document.createElement('section')
+ mobileResume.className='resume-mobile'
+ mobileResume.innerHTML='<h1>Raha Haji Ahmad</h1><p>Junior Product Designer</p>'
+ const contact=document.createElement('div')
+ contact.className='actions'
+ for(const [label,url] of resumeLinks.slice(0,4)){
+  const anchor=document.createElement('a')
+  anchor.href=url
+  anchor.textContent=label==='Email Raha'?'Email':label
+  if(url.startsWith('https:')){anchor.target='_blank';anchor.rel='noopener'}
+  contact.append(anchor)
+ }
+ mobileResume.append(contact)
+ mobileResume.insertAdjacentHTML('beforeend','<h2>Selected Practice Projects</h2>')
+ for(const [name,description,summary,links] of [
+  ['Sarnakh','Remote repair assistance','Prototyped in-chat technician booking so users could carry the problem they had already described into the request.',resumeLinks.slice(4,6)],
+  ['Nuvé','3D cake ordering','Built a responsive prototype for designing cake tiers and seeing the price update as choices change.',resumeLinks.slice(6,7)],
+  ['Kook','Student mental health','After usability testing, split saved resources from new recommendations so students could revisit saved content.',resumeLinks.slice(7)]
+ ]){
+  const entry=document.createElement('article')
+  entry.innerHTML='<h3>'+name+' <span>'+description+'</span></h3><p>'+summary+'</p>'
+  for(const [label,url] of links){
+   entry.insertAdjacentHTML('beforeend',link(url,label.replace(name+' ','')))
+  }
+  mobileResume.append(entry)
+ }
+ mobileResume.insertAdjacentHTML('beforeend','<h2>Skills</h2><p><b>UX research</b> · Interviews, surveys, usability testing, card sorting, journey mapping<br><b>Product design</b> · Information architecture, user flows, wireframing, interaction design, design systems<br><b>Prototyping</b> · Interactive prototypes, responsive web design, AI-assisted coding, Three.js<br><b>Tools</b> · Figma (Auto Layout, components, variants, variables), FigJam, Miro, Adobe Illustrator (basic)</p><h2>Education and Training</h2><p>B.Sc. in Computer Engineering · Islamic Azad University, West Tehran Branch · 2022–2026<br>ROBOTYPE, UX Design and UI Design · Melina Design School · 2026<br>Adobe Illustrator · Maktabkhooneh · 2025</p><h2>Languages</h2><p>Persian (native) · English (fluent)</p>')
+ area.replaceChildren(page,mobileResume)
 }
 function show(i=-1,j=-1,selected=false){
  fromSelectedWork=selected
@@ -277,9 +304,9 @@ function show(i=-1,j=-1,selected=false){
  status.textContent=i===6?'3 selected projects':i<0?'6 objects':hints[i]
  if(i===6){
  const featured=[
-  [0,0,'Booking a repair expert in the same chat'],
+  [0,0,'From DIY troubleshooting to booking a technician in the same chat'],
   [2,0,'Building and pricing a custom cake in 3D'],
-  [0,1,'Making saved self-care resources easier to find']
+  [0,1,'Separating saved resources after usability testing']
  ]
  for(const [section,index,decision] of featured){
   const name=sections[section].links[index][0]
