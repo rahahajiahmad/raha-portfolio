@@ -280,7 +280,7 @@ function renderResume(area){
  mobileResume.insertAdjacentHTML('beforeend','<h2>Selected Practice Projects</h2>')
  for(const [name,description,summary,links] of [
   ['Sarnakh','Remote repair assistance','Prototyped in-chat technician booking so users could carry the problem they had already described into the request.',resumeLinks.slice(4,6)],
-  ['Nuvé','3D cake ordering','Built a responsive prototype for designing cake tiers and seeing the price update as choices change.',resumeLinks.slice(6,7)],
+  ['Nuvé','3D cake ordering','Designed a responsive cake builder with live pricing. Built the demo with AI-assisted coding and Three.js for the 3D preview.',resumeLinks.slice(6,7)],
   ['Kook','Student mental health','After usability testing, split saved resources from new recommendations so students could revisit saved content.',resumeLinks.slice(7)]
  ]){
   const entry=document.createElement('article')
@@ -290,7 +290,7 @@ function renderResume(area){
   }
   mobileResume.append(entry)
  }
- mobileResume.insertAdjacentHTML('beforeend','<h2>Skills</h2><p><b>UX research</b> · Interviews, surveys, usability testing, card sorting, journey mapping<br><b>Product design</b> · Information architecture, user flows, wireframing, interaction design, design systems<br><b>Prototyping</b> · Interactive prototypes, responsive web design, AI-assisted coding, Three.js<br><b>Tools</b> · Figma (Auto Layout, components, variants, variables), FigJam, Miro, Adobe Illustrator (basic)</p><h2>Education and Training</h2><p>B.Sc. in Computer Engineering · Islamic Azad University, West Tehran Branch · 2022–2026<br>ROBOTYPE, UX Design and UI Design · Melina Design School · 2026<br>Adobe Illustrator · Maktabkhooneh · 2025</p><h2>Languages</h2><p>Persian (native) · English (fluent)</p>')
+ mobileResume.insertAdjacentHTML('beforeend','<h2>Skills</h2><p><b>UX research</b> · Interviews, surveys, usability testing, card sorting, journey mapping<br><b>Product design</b> · Information architecture, user flows, wireframing, interaction design, design systems<br><b>Prototyping</b> · Interactive prototypes, responsive web design, AI-assisted coding<br><b>Tools</b> · Figma (Auto Layout, components, variants, variables), FigJam, Miro, Adobe Illustrator (basic)</p><h2>Education and Training</h2><p>B.Sc. in Computer Engineering · Islamic Azad University, West Tehran Branch · 2022–2026<br>ROBOTYPE, UX Design and UI Design · Melina Design School · 2026<br>Adobe Illustrator · Maktabkhooneh · 2025</p><h2>Languages</h2><p>Persian (native) · English (fluent)</p>')
  area.replaceChildren(page,mobileResume)
 }
 function show(i=-1,j=-1,selected=false){
@@ -338,7 +338,7 @@ function show(i=-1,j=-1,selected=false){
  }else if(i===4){
  area.innerHTML='<h1>'+icon('about')+'Hi, I’m Raha.</h1><p>I’m a UI/UX designer who loves understanding how people think, what makes them hesitate, and what makes things feel effortless.</p><p>I enjoy the entire journey of creating a product, from asking questions and sketching ideas to designing the smallest details and bringing them to life.</p><p>Recently, I’ve been exploring how far I can take an idea on my own, from the first sketch to a working product.</p>'
  }else if(i===3){
- area.innerHTML='<h1>'+icon('about')+'Raha · Junior Product Designer</h1><p>Tehran, Iran</p><p><b>Design</b> &nbsp; User interviews, usability testing, interface design and interactive prototypes.</p><p><b>Tools</b> &nbsp; Figma, Three.js and AI-assisted development.</p><p><b>Personal practice projects</b> &nbsp; Sarnakh, Nuvé and Kook.</p>'
+ area.innerHTML='<h1>'+icon('about')+'Raha · Junior Product Designer</h1><p>Tehran, Iran</p><p><b>Design</b> &nbsp; User interviews, usability testing, interface design and interactive prototypes.</p><p><b>Tools</b> &nbsp; Figma and AI-assisted development.</p><p><b>Personal practice projects</b> &nbsp; Sarnakh, Nuvé and Kook.</p>'
  add(area,'View full résumé',showFullResume).className='key primary'
   add(area,'Get in Touch',()=>show(5)).className='key';status.textContent='Powered by curiosity & Ctrl+Z'
  }else{
