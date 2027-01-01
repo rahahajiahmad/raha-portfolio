@@ -154,13 +154,13 @@ function create(i){
  focusWin(i)
 }
 const info={
- Sarnakh:['sarnakh-cover.jpg',"When a home repair gets tricky, how do you bring in a pro without explaining everything again? Sarnakh lets people go from troubleshooting to booking a technician in the same chat."],
- Kook:['kook.png',"Where can a student turn when they feel overwhelmed? Kook makes it easier to find self-care resources and revisit what helped. Usability testing shaped how saved content and new recommendations are organized."],
- 'Nuvé':['cake',"What would your cake look like, and how much would it cost? In Nuvé, you can build it tier by tier in 3D and see the price update as you make choices."],
- 'Faraz Nikan':['faraz-cover.jpg',"Can a school bus pick up my child, and what will it cost? Faraz Nikan lets families check routes and estimate fares before applying, with separate dashboards for drivers and school staff."],
- Peyma:['peyma-cover.jpg',"Where did my money go this month? Peyma combines budgeting and saving with an assistant that lets people ask about their spending by voice or text."],
- 'Jabeh Bazi':['jabeh-cover.jpg',"A toy shop concept that gives colorful products room to stand out and keeps browsing simple."],
- Dimora:['dimora-cover.jpg',"Dimora brings lighting controls for different rooms into one dashboard, so users can see which lights are on and adjust them room by room."]
+ Sarnakh:['sarnakh-cover.jpg',"Sarnakh explores the moment a DIY repair needs expert help. I used interviews and a survey to understand that decision, then prototyped booking a technician in the same chat."],
+ Kook:['kook.png',"Kook is a self-care app concept for university students. Usability testing led me to separate saved resources from new recommendations so students could find what they wanted to revisit."],
+ 'Nuvé':['cake',"Nuvé is a working prototype for ordering a custom cake. Choose a size, design each tier in 3D and see the price update as you go."],
+ 'Faraz Nikan':['faraz-cover.jpg',"Faraz Nikan is a school transport platform concept. Families can check route coverage and get a fare estimate before applying. Drivers and administrators have their own dashboards."],
+ Peyma:['peyma-cover.jpg',"Peyma is a personal finance app concept for budgeting and saving. Its assistant lets people ask about their spending by voice or text."],
+ 'Jabeh Bazi':['jabeh-cover.jpg',"Jabeh Bazi is a toy store website concept focused on product presentation and browsing."],
+ Dimora:['dimora-cover.jpg',"Dimora is a smart lighting dashboard concept that brings room controls and lighting settings into one place."]
 }
 const link=(url,label)=>'<a class="key primary" target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
 // Link rectangles in PDF points, measured from the top left of the rendered page.
@@ -168,7 +168,7 @@ const resumeLinks = [
   ["Email Raha", "mailto:rahahajiahmad2@gmail.com", 42, 78.0, 123.09, 13.0],
   ["Portfolio", "https://raha-portfolio-three.vercel.app/", 181.09, 78.0, 38.38, 13.0],
   ["LinkedIn", "https://www.linkedin.com/in/raha-hajiahmad/", 235.46, 78.0, 37.05, 13.0],
-  ["Behance", "https://www.behance.net/rahahajiahmad", 288.51, 78.0, 37.3, 13.0],
+  ["Behance", "https://www.behance.net/Raha-Hajiahmad", 288.51, 78.0, 37.3, 13.0],
   ["Nuvé live demo", "https://nuve-ordering-cake.vercel.app/", 508.52, 185.0, 44.75, 13.0],
   ["Sarnakh live demo", "https://sarnakh.vercel.app/", 447.86, 245.0, 44.75, 13.0],
   ["Sarnakh case study", "https://www.behance.net/gallery/260207969/-Sarnakh-UXUI-Case-Study", 506.62, 245.0, 46.66, 13.0],
@@ -223,7 +223,7 @@ function show(i=-1,j=-1){
  const context='<div class="project-type">Personal practice project</div>'
  const text='<div>'+context+'<h1>'+name+'</h1><div class="subject">'+desc+'</div><p>'+copy+'</p></div>'
  const buttons='<div class="actions">'+actions+'</div>'
- if(src==='cake')area.innerHTML='<canvas class="cake" width="120" height="72" aria-label="Three-tier strawberry cake"></canvas>'+context+'<h1>Nuvé · 3D cake studio</h1><p>'+copy+'</p>'+buttons
+ if(src==='cake')area.innerHTML='<div class="cake-stage"><canvas class="cake" width="120" height="72" aria-label="Three-tier strawberry cake"></canvas></div>'+context+'<h1>Nuvé · 3D cake studio</h1><p>'+copy+'</p>'+buttons
  else if(src){
  const isKook=name==='Kook'
  const preview='<img class="'+(isKook?'':'cover')+'" alt="'+name+' project preview" src="'+src+'">'
@@ -247,11 +247,7 @@ function show(i=-1,j=-1){
  if(i<3){
   const note=document.createElement('p')
   note.className='practice-note'
-  note.textContent=[
-   'I created both case studies to practice UX research and design.',
-   'I created these personal projects to practice interface design.',
-   'I built this demo to practice turning a design into a working product.'
-  ][i]
+  note.textContent='Self-initiated practice projects.'
   area.append(note)
  }
  s.links.forEach(([name,desc,url],k)=>{

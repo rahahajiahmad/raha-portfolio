@@ -1,6 +1,6 @@
 const get=id=>document.getElementById(id)
 const gallery='https://www.behance.net/gallery/'
-const profile='https://www.behance.net/rahahajiahmad'
+const profile='https://www.behance.net/Raha-Hajiahmad'
 const sections=[
  {name:'Case Studies',icon:'studies',links:[
   ['Sarnakh','Remote repair',gallery+'260207969/-Sarnakh-UXUI-Case-Study'],
@@ -11,12 +11,12 @@ const sections=[
   ['Dimora','Smart lighting',gallery+'260566819/-Smart-Lighting-Dashboard'],
   ['Jabeh Bazi','Toy store',gallery+'260508827/Toy-Store-websiteJabeh-Bazi-'],
   ['All projects','Behance',profile]]},
- {name:'Build Lab',icon:'lab',bio:'Nuvé is a 3D cake studio I built with Three.js and AI-assisted coding. Pick a size, mix flavors and place decorations to see your cake and its price change in real time.',links:[
+ {name:'Build Lab',icon:'lab',links:[
   ['Nuvé','3D cake studio','https://nuve-ordering-cake.vercel.app/']]},
  {name:'Resume',icon:'resume'},
  {name:'About Me',icon:'about'},
  {name:'Contact',icon:'contact',links:[
   ['Email','rahahajiahmad2@gmail.com','mailto:rahahajiahmad2@gmail.com'],
   ['LinkedIn','Raha Haji Ahmad','https://www.linkedin.com/in/raha-hajiahmad/'],
-  ['Behance','@rahahajiahmad',profile]]}
+  ['Behance','@Raha-Hajiahmad',profile]]}
 ]
