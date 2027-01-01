@@ -311,3 +311,11 @@ body:not(.portrait) #room{
 }
 #coffee .key{--gray:#ece3d3;--bevel:inset 2px 2px #fff,inset -2px -2px #8c6980;margin-top:10px;min-height:44px;font-size:20px}
 #monitor[hidden]~#roomHint{display:none}
+#quickAccess h1{padding-right:38px;min-height:34px;align-items:center}
+#quickAccess #closeQuickAccess{
+ position:absolute;right:3px;top:3px;width:35px;height:35px;min-height:0;
+ padding:0;font:700 23px/1 Arial,sans-serif;color:#fff4d8;background:#b74752;
+ box-shadow:inset 2px 2px #f5a193,inset -2px -2px #783549;
+}
+.portrait #quickAccess h1{padding-right:44px;min-height:39px}
+.portrait #quickAccess #closeQuickAccess{width:42px;height:42px}

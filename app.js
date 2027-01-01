@@ -376,6 +376,11 @@ function openQuickSection(section){
  if(section===3)showFullResume()
  zoom(true,true)
 }
+get('closeQuickAccess').onclick=()=>{
+ get('quickAccess').hidden=true
+ monitorButton.focus({preventScroll:true})
+ positionRoomHint()
+}
 get('selectedWork').onclick=()=>openQuickSection(6)
 get('quickResume').onclick=()=>openQuickSection(3)
 get('back').onclick=()=>closeWin(0)
