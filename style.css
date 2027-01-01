@@ -283,7 +283,7 @@ body:not(.portrait) #room{
 #monitor[hidden]~#quickAccess{display:none}
 #quickAccess h1{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-size:28px}
 #quickAccess h1 span{font-size:19px}
-#quickAccess>div{display:flex;gap:7px}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 #quickAccess button{font-size:20px;min-height:38px;padding:4px 10px;background:#ffd489;color:#352344;box-shadow:inset 0 -3px #b77852}
 #quickAccess button+button{background:#fff1d6;box-shadow:inset 0 -3px #c09c9a}
 #quickAccess button:hover{filter:brightness(1.1)}
@@ -311,13 +311,29 @@ body:not(.portrait) #room{
 }
 #coffee .key{--gray:#ece3d3;--bevel:inset 2px 2px #fff,inset -2px -2px #8c6980;margin-top:10px;min-height:44px;font-size:20px}
 #monitor[hidden]~#roomHint{display:none}
-#quickAccess h1{padding-right:38px;min-height:34px;align-items:center}
+.quick-heading{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#quickAccess .quick-heading h1{margin:0;align-items:center}
 #quickAccess #closeQuickAccess{
- position:absolute;right:3px;top:3px;width:35px;height:35px;min-height:0;
+ position:relative;width:32px;height:34px;min-height:0;margin-right:-6px;flex:none;
  padding:0;font:700 22px/1 Arial,sans-serif;color:#f3d5a0;
  background:transparent;box-shadow:none;
 }
 #quickAccess #closeQuickAccess:hover{color:#fff8e6}
 #quickAccess #closeQuickAccess:focus-visible{outline:1px dashed #f3d5a0;outline-offset:-5px}
-.portrait #quickAccess h1{padding-right:44px;min-height:39px}
-.portrait #quickAccess #closeQuickAccess{width:44px;height:44px}
+.portrait #quickAccess .quick-heading{min-height:44px}
+.portrait #quickAccess #closeQuickAccess{width:44px;height:44px;margin-right:-10px}
+
+#monitor span{
+ color:#2f2348;background:linear-gradient(#ffedb9,#ffc974);
+ box-shadow:inset 3px 3px #fff7d5,inset -3px -3px #a96446,0 2px #291f42;
+ border:2px solid #50364c;padding-inline:10px;
+}
+#monitor i{
+ width:17px;height:18px;background:#674098;
+ clip-path:polygon(0 0,27% 0,27% 17%,54% 17%,54% 33%,80% 33%,80% 42%,100% 42%,100% 58%,80% 58%,80% 67%,54% 67%,54% 83%,27% 83%,27% 100%,0 100%);
+ animation:monitor-nudge 2.5s steps(2,end) infinite;
+}
+@keyframes monitor-nudge{0%,64%,100%{transform:none}76%,90%{transform:translateX(4px)}83%{transform:translateX(1px)}}
+#monitor:hover span,#monitor:focus-visible span{background:#fff1bf}
+#monitor:active span{box-shadow:inset 3px 3px #a96446,inset -3px -3px #fff7d5}
+@media(prefers-reduced-motion:reduce){#monitor i{animation:none}}
