@@ -120,7 +120,7 @@ h1{font:38px/1 J;margin:4px 0 12px}h1 canvas{width:52px;margin-right:12px}
 #room{transition:filter .5s}
 .night #room{filter:brightness(.64) saturate(.79)}
 #tower.discovering{box-shadow:inset 0 0 60px #61ffec}
-#letter.discovering:before{content:'♥';color:#f4315a;background:none;font-size:50px;animation:floatHeart .5s both}
+#letter.discovering:before{content:'\2665';color:#f4315a;background:none;font-size:50px;animation:floatHeart .5s both}
 @keyframes floatHeart{to{transform:translate(-80px,-95px) scale(1.6)}}
 #artwork.discovering{filter:brightness(1.15)}
 #disk.discovering:before,#books.discovering:before{animation:pick .5s both}
@@ -368,7 +368,7 @@ body:has(#sheet[open]) :is(#controls,#quickAccess,#roomHint,#monitor span){visib
 .prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .prints button{padding:6px;background:#fffdfa;box-shadow:1px 2px 0 #c6a380;text-align:left}
 .prints button:hover{outline:2px solid #79669c}
-.prints img{display:block;width:100%;height:clamp(100px,20vh,175px);object-fit:cover}
+.prints img{display:block;width:100%;height:auto;object-fit:contain}
 .prints b,.prints small{display:block;margin:4px}
 .print{width:100%;height:32dvh;object-fit:contain;margin:10px 0}
 .pager button{min-height:44px;min-width:44px;background:#edd7b8}
@@ -384,7 +384,7 @@ body:has(#sheet[open]) :is(#controls,#quickAccess,#roomHint,#monitor span){visib
 [data-kind=work] article :is(img,canvas){width:32%;height:108px;object-fit:contain}
 #sheet[data-kind=work] p{margin:3px 0 7px}
 #sheet[data-kind=work] a{font-size:21px}
-#tiny.sipping:after{content:'♥';color:#ff4968;position:absolute;top:-22px;left:40%;font-size:45px;text-shadow:3px 3px #442137}
+#tiny.sipping:after{content:'\2665';color:#ff4968;position:absolute;top:-22px;left:40%;font-size:45px;text-shadow:3px 3px #442137}
 @media(prefers-reduced-motion:no-preference){
  #sheet[open]{animation:unfold .2s ease-out}
  @keyframes unfold{from{opacity:0;transform:translateY(16px) scale(.965)}}
@@ -400,7 +400,7 @@ body:has(#sheet[open]) :is(#controls,#quickAccess,#roomHint,#monitor span){visib
  #paper .spread .key{padding:6px;font-size:18px}
  .spread .actions{gap:2px}
  .prints{gap:9px}
- .prints img{height:clamp(80px,27vw,155px)}
+ 
  .prints b,.prints small{margin:4px 0}
  #paper .prints small{font-size:12px}
  #paper h2{font-size:29px}
@@ -439,3 +439,61 @@ body:has(#sheet[open]) :is(#controls,#quickAccess,#roomHint,#monitor span){visib
  @keyframes unseal{from{transform:translateY(30%);opacity:.3}}
  .prints button{animation:unfold .24s ease-out}
 }
+/* The room art and its moving parts share the scene's coordinate space. */
+.scenery,.brew,.leaf{position:absolute;pointer-events:none}
+.scenery{inset:0}
+.wide{left:180px;top:500px}
+.tall{left:0;top:1100px}
+.portrait .wide,body:not(.portrait) .tall{visibility:hidden}
+.leaf{background:url(sunlit.png) no-repeat;left:var(--x);top:var(--y);width:var(--w);height:var(--h);background-position:calc(-1 * var(--x)) calc(-1 * var(--y));transform-origin:var(--pivot);clip-path:var(--mask)}
+.leaf:nth-of-type(1){--x:115px;--y:298px;--w:68px;--h:71px;--pivot:96% 30%;--mask:polygon(100% 18%,100% 57%,75% 70%,45% 100%,0 100%,0 0,75% 0)}
+.leaf:nth-of-type(2){--x:336px;--y:393px;--w:61px;--h:68px;--pivot:95% 20%;--mask:polygon(68% 0,100% 5%,100% 48%,64% 92%,0 100%,0 50%)}
+.leaf:nth-of-type(3){--x:280px;--y:171px;--w:87px;--h:59px;--pivot:10% 83%;--mask:polygon(0 100%,0 0,100% 0,100% 63%,54% 72%,22% 98%)}
+.leaf:nth-of-type(4){--x:148px;--y:355px;--w:53px;--h:70px;--pivot:60% 7%;--mask:polygon(39% 0,85% 4%,100% 55%,42% 100%,11% 100%,0 33%)}
+.portrait .leaf{background-image:url(portrait.png)}
+.portrait .leaf:nth-of-type(1){--x:225px;--y:211px;--w:59px;--h:63px;--pivot:87% 30%;--mask:polygon(0 0,88% 0,99% 60%,27% 100%,0 100%)}
+.portrait .leaf:nth-of-type(2){--x:365px;--y:341px;--w:47px;--h:59px;--pivot:80% 5%;--mask:polygon(0 0,84% 0,100% 31%,52% 100%,0 100%)}
+.portrait .leaf:nth-of-type(3){--x:397px;--y:323px;--w:49px;--h:51px;--pivot:14% 19%;--mask:polygon(0 0,100% 0,100% 100%,43% 100%,0 48%)}
+.portrait .leaf:nth-of-type(4){--x:376px;--y:391px;--w:42px;--h:55px;--pivot:59% 7%;--mask:polygon(0 8%,90% 0,100% 53%,57% 100%,0 100%)}
+@media(prefers-reduced-motion:no-preference){
+ .leaf{animation:breeze 5.6s ease-in-out infinite alternate}
+ .leaf:nth-of-type(2){animation-delay:-4s;animation-duration:4.3s}
+ .leaf:nth-of-type(3){animation-delay:-2s;animation-duration:6.1s}
+ .leaf:nth-of-type(4){animation-delay:-6s;animation-duration:4.7s}
+ @keyframes breeze{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+}
+body:has(#sheet[open]) .leaf,body:has(#monitor[hidden]) .leaf{animation-play-state:paused}
+body:has(.sipping) #roomHint,body:has(.sipping) #room [data-hint]:after{display:none}
+#coffee{bottom:auto;transform:none;white-space:nowrap;font-size:clamp(18px,4.9vw,24px);padding:8px 12px}
+#sheet[data-kind=folio]:has(.prints){width:min(670px,93vw,calc(112dvh - 302px))}
+.prints img{height:auto;aspect-ratio:1616/1265;object-fit:contain}
+@media(max-height:580px){#sheet[data-kind=folio]:has(.prints){width:min(93vw,460px)}}
+body :is(#paper,.content) .resume-mobile,body :is(#paper,.content) .resume-mobile *{font-family:Arial,sans-serif;letter-spacing:normal}
+body :is(#paper,.content) .resume-mobile h1{font:bold 25px/1.2 Arial,sans-serif;color:#18243b;margin:6px 0 4px}
+body :is(#paper,.content) .resume-mobile h2{font:bold 16px/1.3 Arial,sans-serif;text-transform:uppercase;border-bottom:1px solid #aab2c0;padding-bottom:6px;color:#253f65;margin:20px 0 2px}
+body :is(#paper,.content) .resume-mobile h3{font:bold 17px/1.35 Arial,sans-serif}
+body :is(#paper,.content) .resume-mobile h3 span{font-size:14px;color:#475469}
+body :is(#paper,.content) .resume-mobile p{font:15px/1.5 Arial,sans-serif;margin:7px 0;color:#273445}
+body :is(#paper,.content) .resume-mobile a,#sheet[data-kind=cv] .social a{font:600 14px/1.25 Arial,sans-serif;color:#234e88;display:inline-flex;align-items:center;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;margin:0 12px 0 0}
+body :is(#paper,.content) .resume-mobile .actions{gap:5px;justify-content:space-between}
+body :is(#paper,.content) .resume-mobile .actions a{margin:0}
+#sheet[data-kind=cv] #paper:has(.resume-mobile){padding:clamp(13px,4vw,22px)}
+@media(max-width:720px){
+ .spread{display:block}
+ #paper .spread article{display:grid;grid-template-columns:85px minmax(0,1fr);gap:0 14px;padding:16px;box-shadow:none;border:0}
+ #paper .spread article+article{border-top:2px dashed #d8b995;animation:none}
+ .spread img{height:78px;grid-row:1/3;align-self:center}
+ #paper .spread h2{align-self:end;margin:0;font-size:31px}
+ .spread .topic{font:14px/1.3 S,sans-serif;color:#74445a}
+ #paper .spread p{grid-column:1/-1;font:15px/1.43 S,sans-serif;margin:9px 0}
+ #paper .spread .actions{grid-column:1/-1;flex-direction:row;align-items:center;gap:0 12px;min-height:0}
+ #paper .spread :is(.key,.secondary){font-size:clamp(16px,4.8vw,20px)}
+ #paper .spread .key{padding:5px 8px}
+}
+@media(min-width:721px){.topic{display:none}}
+
+#sheet[data-kind=folio]:has(.prints) #paper{padding:16px}
+.prints+.social{margin-top:10px;padding-top:4px}
+.brew.wide{mask-image:linear-gradient(transparent 20%,black 25%,black)}
+.brew.tall{mask-image:linear-gradient(transparent 17%,black 24%,black)}
+.leaf{mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent),linear-gradient(transparent,#000 13% 87%,transparent);mask-composite:intersect}

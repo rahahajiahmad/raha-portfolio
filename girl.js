@@ -152,6 +152,16 @@ const roomHint=get('roomHint')
 const touchRoom=matchMedia('(pointer: coarse), (max-aspect-ratio: 1/1)')
 let nearby=null
 const interactive=stops.map(stop=>get(stop.id))
+function positionCoffee(){
+ const message=get('coffee')
+ const actor=tiny.getBoundingClientRect()
+ const left=clamp(actor.left+(actor.width-message.offsetWidth)/2,9,innerWidth-message.offsetWidth-9)
+ const above=actor.top-message.offsetHeight-30
+ const bottom=get('quickAccess').getBoundingClientRect().bottom
+ const top=above>bottom+6?above:actor.bottom+9
+ message.style.left=left+'px'
+ message.style.top=top+'px'
+}
 function positionRoomHint(){
  if(roomHint.hidden||!nearby)return
  const anchor=nearby.getBoundingClientRect()
@@ -159,7 +169,8 @@ function positionRoomHint(){
  const high=document.documentElement.clientHeight-8
  const w=roomHint.offsetWidth,h=roomHint.offsetHeight
  const center=anchor.left+anchor.width/2
- const top=anchor.top+(anchor.height-h)/2
+ let top=anchor.top+(anchor.height-h)/2
+ if(nearby.id==='mug')top=Math.min(top,tiny.getBoundingClientRect().top-h-10)
  roomHint.style.left=clamp(center-w/2,8,document.documentElement.clientWidth-w-8)+'px'
  roomHint.style.top=clamp(top,low,Math.max(low,high-h))+'px'
 }
@@ -403,6 +414,8 @@ function animate(t){
   updateNearby()
   if(Math.abs(vx)>9||movingDepth)walkTime+=dt*1000
   drawRoomCharacter(t)
+  if(!get("coffee").hidden)positionCoffee()
+  else if(nearby?.id==="mug")positionRoomHint()
  }
  requestAnimationFrame(animate)
 }

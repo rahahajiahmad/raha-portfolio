@@ -4,6 +4,45 @@
 <link rel="stylesheet" href="style.css">
 <body>
 <div id="room">
+<div class="scenery" aria-hidden="true">
+ <svg class="brew wide" width="240" height="145" viewBox="0 0 240 145">
+  <defs>
+   <linearGradient id="rim"><stop stop-color="#fff9ca"/><stop offset=".6" stop-color="#ffd49b"/><stop offset="1" stop-color="#855474"/></linearGradient>
+   <linearGradient id="roast" x2="0" y2="1"><stop stop-color="#482033"/><stop offset="1" stop-color="#a7512f"/></linearGradient>
+  </defs>
+  <g shape-rendering="crispEdges">
+   <path fill="#ff7109" d="M54 54H57V114H54z"/>
+   <path fill="#a5360b" d="M56 54H64V114H56z"/>
+   <path fill="#561622" d="M61 54H66V114H61z"/>
+   <path fill="#db4c07" d="M64 54H67V112H64z"/>
+   <path fill="#ff7607" d="M66 54H95V112H66z"/>
+   <path fill="#421733" d="M94 38H154V113H94z"/>
+   <path fill="#211531" d="M96 38H154V113H96z"/>
+   <path fill="#8278a3" d="M99 38H104V107H99z"/>
+   <path fill="#51467c" d="M103 38H130V107H103z"/>
+   <path fill="#342953" d="M130 38H135V107H130z"/>
+   <path fill="#301b39" d="M135 31H190L203 111H144Z"/>
+   <path fill="#a28ca0" d="M138 31H170L180 109H144Z"/>
+   <path fill="#725f80" d="M167 31H175L189 113H180Z"/>
+   <path fill="#514563" d="M175 31H185L200 109H189Z"/>
+   <path fill="#645778" d="M146 65H164V76H147Z"/><path fill="#e6b5a0" d="M148 69H161V72H148Z"/>
+  </g>
+  <ellipse cx="121" cy="118" rx="55" ry="11" fill="url(#rim)" stroke="#422335" stroke-width="3"/>
+  <ellipse cx="121" cy="119" rx="52" ry="10" fill="url(#roast)" stroke="#ffe2aa" stroke-width="3"/>
+  <path d="M81 119Q85 115 107 115M111 115h6" fill="none" stroke="#e99854" stroke-width="3"/>
+ </svg>
+ <svg class="brew tall" width="200" height="140" viewBox="0 0 200 140">
+  <defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#522436"/><stop offset=".68" stop-color="#86372b"/><stop offset="1" stop-color="#b95020"/></linearGradient></defs>
+  <path fill="url(#wood)" d="M0 28H190V104H160V111H60L0 93Z"/>
+  <path fill="#401c29" opacity=".48" d="M0 50H190V57H0ZM0 69H190V73H0ZM0 76H139V79H0Z"/>
+  <path fill="#aa4730" d="M0 94H185V98H0Z"/>
+  <ellipse cx="102" cy="117" rx="51" ry="11" fill="url(#rim)" stroke="#422335" stroke-width="3"/>
+  <ellipse cx="102" cy="118" rx="48" ry="10" fill="url(#roast)" stroke="#ffe2aa" stroke-width="3"/>
+  <path d="M66 118Q72 114 90 114M94 114h5" fill="none" stroke="#e99854" stroke-width="3"/>
+ </svg>
+ <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+</div>
+
 <button id="blinds" aria-label="Toggle evening light" aria-pressed="false"></button><div class="led"></div>
 
 <button id="books" data-hint="Case Studies"></button>

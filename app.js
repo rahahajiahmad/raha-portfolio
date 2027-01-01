@@ -117,6 +117,7 @@ function coffee(visible){
  get('mug').setAttribute('aria-expanded',String(visible))
  if(visible){
   sipAt=performance.now()
+  positionCoffee()
   coffeeTimer=setTimeout(()=>coffee(false),2400)
  }
 }
@@ -395,7 +396,7 @@ function contactButtons(skipEmail=false){
 }
 function study(k){
  const [name,desc,url]=sections[0].links[k], [src,copy]=info[name]
- return '<article><img src="'+src+'" alt="'+desc+'"><h2>'+name+'</h2><p>'+copy+'</p><div class="actions">'+link(url,'Read Case Study')+(k?'':prototypeLink())+'</div></article>'
+ return '<article><img src="'+src+'" alt="'+desc+'"><h2>'+name+'</h2><span class="topic">'+desc+'</span><p>'+copy+'</p><div class="actions">'+link(url,'Read Case Study')+(k?'':prototypeLink())+'</div></article>'
 }
 function galleryView(index){
  paper.innerHTML=''
