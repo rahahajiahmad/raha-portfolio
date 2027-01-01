@@ -112,7 +112,7 @@ h1{font:38px/1 J;margin:4px 0 12px}h1 canvas{width:52px;margin-right:12px}
  padding:6px 15px;box-shadow:0 3px #151124;text-align:center;z-index:3
 }
 #guide b{color:#ffcd65;margin:0 6px}
-#artwork{left:1362px;top:247px;width:294px;height:272px;background:url(design-folder.png) center/100% 100% no-repeat;image-rendering:auto}
+#artwork{left:1362px;top:247px;width:294px;height:272px}
 #letter{left:1380px;top:730px;width:266px;height:128px}
 #room #letter:after{top:-65px}
 #blinds{left:0;top:0;width:265px;height:180px}
@@ -565,3 +565,11 @@ body :is(#paper,.content) .resume-mobile .actions a{margin:0}
  }
  body:has(#sheet[open],#monitor[hidden]) .vine:after{animation-play-state:paused}
 }
+
+/* The rear edge recedes to the left, like the hardware below it. */
+.shelf-stem{display:none}
+.portrait .shelf-stem{position:absolute;display:block;left:204px;top:202px;clip-path:polygon(0 0,100% 0,100% 18%,59% 16%,54% 51%,72% 48%,70% 100%,0 100%)}
+.folder-art{position:absolute;inset:0;pointer-events:none;background:url(design-folder.png) center/100% 100% no-repeat;filter:drop-shadow(0 3px 1px #281a3c55)}
+#artwork .folder-art,#artwork .contour{transform:skewX(.9deg) scaleX(-1)}
+.portrait #artwork .folder-art,.portrait #artwork .contour{transform:skewX(.35deg) scaleX(-1)}
+#artwork:before{z-index:2}

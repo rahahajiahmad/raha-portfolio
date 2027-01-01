@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Windows 95 • Raha’s Workspace</title>
+<title>Windows 95 أ¢â‚¬آ¢ Rahaأ¢â‚¬â„¢s Workspace</title>
 <link rel="stylesheet" href="style.css">
 <body>
 <div id="room">
@@ -41,15 +41,21 @@
   <path d="M66 118Q72 114 90 114M94 114h5" fill="none" stroke="#e99854" stroke-width="3"/>
  </svg>
  <span class="vine"></span><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+ <svg class="shelf-stem" width="76" height="132" viewBox="0 0 76 132" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs><path id="trailing-stem" d="M68 4 L65 17 61 19 61 28 57 34 57 44 51 50 51 56 44 63 44 68 37 75 34 88 34 101 31 110 31 119 34 127"/></defs>
+  <use href="#trailing-stem" stroke="#332337" stroke-width="7"/>
+  <use href="#trailing-stem" stroke="#637518" stroke-width="4"/>
+  <path d="M49 54L43 63 43 68 36 75 33 89V98M30 109V116" stroke="#d3d83b" stroke-width="2"/>
+ </svg>
 </div>
 
 <button id="blinds" aria-label="Toggle evening light" aria-pressed="false"></button><div class="led"></div>
 
 <button id="books" data-hint="Case Studies"></button>
-<button id="artwork" data-hint="Design Gallery"></button>
+<button id="artwork" data-hint="Design Gallery"><span class="folder-art" aria-hidden="true"></span></button>
 <button id="tower" data-hint="Build Lab"></button>
 <button id="letter" data-hint="Contact"></button>
-<button id="disk" aria-label="Open resume" data-hint="View résumé"></button>
+<button id="disk" aria-label="Open resume" data-hint="View rط£آ©sumط£آ©"></button>
 <button id="mug" aria-label="Coffee break" aria-expanded="false" data-hint="Coffee break"></button>
 <button id="identity" data-hint="About Me"><canvas width="32" height="38"></canvas><span>Raha</span></button>
 
@@ -58,7 +64,7 @@
 <div id="quickAccess">
  <header class="quick-heading"><h1>Raha <span>Junior Product Designer</span></h1><button id="closeQuickAccess" type="button" aria-label="Close quick links">&times;</button></header>
  <div class="quick-actions"><button id="selectedWork" type="button">Selected Work</button>
- <button id="quickResume" type="button">View Résumé</button></div>
+ <button id="quickResume" type="button">View Rط£آ©sumط£آ©</button></div>
 </div>
 <div id="actors"><div id="tiny" aria-hidden="true"><span id="shadow"></span><canvas width="32" height="38"></canvas></div></div>
 <div id="controls">
@@ -69,14 +75,14 @@
 <button id="roomHint" type="button" tabindex="-1" hidden></button>
 <aside id="coffee" role="status" hidden>Just one more iteration...</aside>
 <dialog id="sheet" aria-labelledby="sheetName">
- <div class="sheetTop"><strong id="sheetName"></strong><button id="shut" aria-label="Close and return to room" autofocus>×</button></div>
+ <div class="sheetTop"><strong id="sheetName"></strong><button id="shut" aria-label="Close and return to room" autofocus>ط£â€”</button></div>
  <div id="paper"></div>
 </dialog>
 <main id="desk" inert>
 <div id="shortcuts"></div>
 <section id="windows"></section>
 <div id="menu" hidden></div>
-<footer><button id="start">Start</button><div id="tasks"></div><button id="exit">↩ Room</button><time></time></footer>
+<footer><button id="start">Start</button><div id="tasks"></div><button id="exit">أ¢â€ آ© Room</button><time></time></footer>
 </main>
 <script src="art.js"></script><script src="links.js"></script><script src="girl.js"></script><script src="app.js"></script>
 </body></html>
