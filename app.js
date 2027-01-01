@@ -9,6 +9,7 @@ function burst(){
  }
 }
 let z=1,page=-1,project=-1,W,H,busy=false
+let roomEntryAnimation=null
 const hints=['A little detective work.','Pixels I’ve carefully arranged.','Things you can actually try.','The professional stuff.','Meet the person behind the pixels.','Let’s make something together.']
 function layout(){
  const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,mobile=portrait.matches
@@ -75,7 +76,7 @@ function zoom(inward){
  const lift=0
  sprite.style.transform='none'
  girl(sprite,'jump',0,Math.sign(dest)||1)
- tiny.animate([
+ roomEntryAnimation=tiny.animate([
   {transform:'translate(-50%,'+lift+'px)'},
   {transform:'translate(calc(-50% + '+dest*.45+'px),'+(drop*.55-110)+'px)',offset:.55},
   {transform:'translate(calc(-50% + '+dest+'px),'+drop+'px) scale(.1)',opacity:0}
@@ -87,8 +88,16 @@ function zoom(inward){
   document.body.animate([{opacity:1,scale:1},{opacity:0,scale:inward?1.32:.86},{opacity:1,scale:1}],{duration:600,easing:'ease-in-out'})
   await new Promise(resolve=>setTimeout(resolve,300))
  }
- open=inward;get('actors').hidden=open;desk.inert=true;room.inert=true;layout()
- if(!open){tiny.getAnimations().forEach(a=>a.cancel());returnToDesk()}
+ // Cancel the filled entry animation even while its layer is hidden.
+ // Some browsers omit animations on hidden elements from getAnimations().
+ roomEntryAnimation?.cancel()
+ roomEntryAnimation=null
+ open=inward
+ desk.inert=true
+ room.inert=true
+ layout()
+ if(!open)returnToDesk()
+ get('actors').hidden=open
  setTimeout(()=>{
  document.body.classList.remove("moving");busy=takeoff=false;desk.inert=!open;room.inert=open;monitorButton.hidden=open
  if(open){const pet=document.querySelector('.pet');if(pet&&!quiet.matches)pet.animate([{transform:'translateY(-46px)'},{transform:'translateY(0)'}],{duration:280})}

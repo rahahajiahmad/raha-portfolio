@@ -220,7 +220,19 @@ function setScene(){
 }
 function returnToDesk(){
  resetInput()
- if(!floor){feet=depth;floor='desk';vy=jumps=0}
+ if(portrait.matches){
+  ;[x,depth]=scene.spawn
+  feet=depth
+  floor='desk'
+  vy=jumps=0
+  dir=1
+  landed=0
+ }else if(!floor){
+  feet=depth
+  floor='desk'
+  vy=jumps=0
+ }
+ drawRoomCharacter(performance.now())
 }
 portrait.addEventListener('change',setScene)
 setScene()
@@ -387,13 +399,17 @@ function animate(t){
    if(Math.abs(target-pan)>.1||pan)panCamera(target)
   }
   updateNearby()
+  if(Math.abs(vx)>9||movingDepth)walkTime+=dt*1000
+  drawRoomCharacter(t)
+ }
+ requestAnimationFrame(animate)
+}
+
+function drawRoomCharacter(t){
   const walking=Math.abs(vx)>9||movingDepth
-  if(walking)walkTime+=dt*1000
   const pose=t<shadesUntil?'shades':!floor?'jump':t-landed<105?'land':walking?'walk':'sit'
   tiny.style.left=Math.round(x)+'px'
   tiny.style.top=Math.round(feet-(portrait.matches?177:130))+'px'
   get('shadow').hidden=!floor
   girl(sprite,pose,walking?walkTime:quiet.matches?0:t,dir)
- }
- requestAnimationFrame(animate)
 }
