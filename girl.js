@@ -165,8 +165,26 @@ let cameraScale=1,cameraTop=0,pan=0,stickId=null,drag=null,ignoreClick=false
 const pressed=new Set()
 const axis={x:0,y:0}
 const useItem=get('useItem')
+const roomHint=get('roomHint')
+const touchRoom=matchMedia('(pointer: coarse), (max-aspect-ratio: 1/1)')
 let nearby=null
 const interactive=stops.map(stop=>get(stop.id))
+function positionRoomHint(){
+ if(roomHint.hidden||!nearby)return
+ const anchor=nearby.getBoundingClientRect()
+ const low=get('quickAccess').getBoundingClientRect().bottom+8
+ const high=get('controls').getBoundingClientRect().top-8
+ const w=roomHint.offsetWidth,h=roomHint.offsetHeight
+ const center=anchor.left+anchor.width/2
+ const above=anchor.top-h-8
+ const top=above>=low?above:anchor.bottom+8
+ roomHint.style.left=clamp(center-w/2,8,document.documentElement.clientWidth-w-8)+'px'
+ roomHint.style.top=clamp(top,low,Math.max(low,high-h))+'px'
+}
+touchRoom.addEventListener('change',()=>{
+ roomHint.hidden=!nearby||!touchRoom.matches
+ positionRoomHint()
+})
 function updateNearby(){
  let closest=null
  let score=Infinity
@@ -189,6 +207,9 @@ function updateNearby(){
  nearby?.classList.add('nearby')
  useItem.hidden=!nearby
  useItem.textContent=nearby?.dataset.hint||''
+ roomHint.hidden=!nearby||!touchRoom.matches
+ roomHint.textContent=useItem.textContent
+ positionRoomHint()
 }
 useItem.onclick=()=>nearby?.click()
 const stick=get('stick')
@@ -198,6 +219,7 @@ const playing=()=>!open&&!busy&&!entering&&get('coffee').hidden
 function panCamera(offset){
  pan=offset
  for(const id of ['room','desk','monitor','actors'])get(id).style.translate=offset?'0 '+offset+'px':''
+ positionRoomHint()
 }
 function resetInput(){
  queuedJump=false

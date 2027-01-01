@@ -35,6 +35,7 @@ function layout(){
  cameraScale=scale
  cameraTop=top
  for(const a of Object.values(windows))position(a)
+ positionRoomHint()
 }
 function position(a){
  if(desk.classList.contains('compact')){
@@ -109,6 +110,7 @@ function zoom(inward,quick=false){
 monitorButton.onclick=()=>{if(!entering)zoom(true)}
 function coffee(visible){
  get('coffee').hidden=!visible
+ if(visible)updateNearby()
  get('mug').setAttribute('aria-expanded',String(visible))
  if(visible){get('chat').focus({preventScroll:true})}
 }

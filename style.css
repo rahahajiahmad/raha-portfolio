@@ -61,9 +61,7 @@ h1{font:38px/1 J;margin:4px 0 12px}h1 canvas{width:52px;margin-right:12px}
 #desk[inert] .pet{visibility:hidden}
 .moving #desk .pet{visibility:visible}
 .cake{width:100%;height:clamp(120px,23vh,204px);object-fit:contain;display:block;}
-#room #coffee button{position:static;font-size:24px;margin-top:10px}
-#coffee,[data-hint]:is(:hover,:focus-visible):after{background:#fff8de;padding:10px 15px;border:4px solid #402446;box-shadow:5px 5px #49264470;position:absolute;white-space:nowrap;font:30px J}
-#coffee{left:195px;top:480px;z-index:4}
+[data-hint]:is(:hover,:focus-visible):after{background:#fff8de;padding:10px 15px;border:4px solid #402446;box-shadow:5px 5px #49264470;position:absolute;white-space:nowrap;font:30px J}
 #coffee b{color:#d83553}
 [data-hint]:is(:hover,:focus-visible):after{content:attr(data-hint);bottom:100%;left:50%;transform:translateX(-50%);z-index:3}
 
@@ -107,7 +105,6 @@ h1{font:38px/1 J;margin:4px 0 12px}h1 canvas{width:52px;margin-right:12px}
 #room #mug[aria-expanded=true]:after,.moving [data-hint]:before,.moving [data-hint]:after{display:none}
 #actors #tiny{width:112px}
 #tiny canvas{position:relative}
-#room #coffee{left:196px;top:445px}
 #guide{
  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
  width:max-content;max-width:95vw;pointer-events:none;
@@ -136,8 +133,6 @@ h1{font:38px/1 J;margin:4px 0 12px}h1 canvas{width:52px;margin-right:12px}
 .portrait #disk{left:32px;top:1455px;width:255px;height:150px}
 .portrait #letter{left:300px;top:1470px;width:267px;height:140px}
 .portrait #mug{left:10px;top:1185px;width:148px;height:177px}
-.portrait #room #coffee{left:50px;top:940px;font-size:46px;padding:20px}
-.portrait #room #coffee button{font-size:42px;min-height:100px}
 .portrait .led{display:none}
 .portrait [data-hint]:before{width:48px;height:48px}
 .portrait #room #artwork:after{left:-95px;top:35%}
@@ -309,3 +304,15 @@ body:not(.portrait) #room{
 .resume-mobile h3 span{display:inline-block;vertical-align:middle;margin-left:6px;padding-left:8px;border-left:1px solid #8f86a4;font:13px/1.4 S,sans-serif}
 .resume-mobile .actions a{font-size:19px;text-decoration:underline;min-height:38px;align-content:center}
 .resume-mobile article .key{margin:0 6px 4px 0;text-transform:capitalize}
+#roomHint,#coffee{
+ position:fixed;background:#fff8e6;color:#35203c;
+ border:2px solid #402446;box-shadow:3px 4px #271831a0;
+}
+#roomHint{z-index:6;pointer-events:none;padding:4px 10px;font-size:21px;white-space:nowrap}
+#coffee{
+ z-index:7;left:50%;bottom:max(90px,calc(env(safe-area-inset-bottom) + 82px));
+ transform:translateX(-50%);padding:12px 16px;width:max-content;max-width:calc(100% - 24px);
+ font-size:clamp(22px,5vw,28px)
+}
+#coffee .key{--gray:#ece3d3;--bevel:inset 2px 2px #fff,inset -2px -2px #8c6980;margin-top:10px;min-height:44px;font-size:20px}
+#monitor[hidden]~#roomHint{display:none}
