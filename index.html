@@ -28,7 +28,11 @@
  <button id="jump" aria-label="Jump">Jump</button>
 </div>
 <button id="roomHint" type="button" tabindex="-1" hidden></button>
-<aside id="coffee" aria-label="Coffee break" hidden>Let’s talk over coffee! <b>♥</b><br><button id="chat" class="key">Contact me</button> <button class="key" id="later">Later</button></aside>
+<aside id="coffee" role="status" hidden>Just one more iteration...</aside>
+<dialog id="sheet" aria-labelledby="sheetName">
+ <div class="sheetTop"><strong id="sheetName"></strong><button id="shut" aria-label="Close and return to room" autofocus>×</button></div>
+ <div id="paper"></div>
+</dialog>
 <main id="desk" inert>
 <div id="shortcuts"></div>
 <section id="windows"></section>

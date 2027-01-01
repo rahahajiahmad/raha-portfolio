@@ -35,6 +35,12 @@ function girl(canvas,pose='sit',t=0,dir=1){
    box(a,3,7,4);box(a+1,7,5,1);box(a+1,4,5,2,'#373063')
    box(a+1,4,2,1,'#fff5db');box(a+1,5,1,1,'#8acce3');box(a+4,5,2,1,'#8c69b0')
  }
+ if(pose==='sip'){
+  const y=quiet.matches||t<280||t>1350?21:17
+  shape(18,y+1,6,5,cream);shape(12,y,9,7,cream)
+  box(13,y+1,7,1,'#8e4937');box(15,y+3,3,2,red);box(16,y+5,1,1,red)
+  shape(19,y+3,5,4,skin)
+ }
  c.restore()
 }
 const tiny=get('tiny'),quiet=matchMedia('(prefers-reduced-motion: reduce)')
@@ -65,38 +71,16 @@ stage.style.setProperty('--check',marker([
 ]))
 const portrait=matchMedia('(max-aspect-ratio: 1/1)')
 let shadesUntil=0,entering=false
-function visit(section){
- const stop=stops.find(s=>s.section===section)
- get(stop.id).classList.add('visited')
- show(section)
- zoom(true)
-}
 get('blinds').onclick=event=>{
  const night=document.body.classList.toggle('night')
  event.currentTarget.setAttribute('aria-pressed',String(night))
 }
 function activate(button,section){
  if(busy||open||entering)return
- entering=true
- button.classList.add('discovering')
- if(!quiet.matches&&button.id==='disk'){
-  const drive=get('tower').getBoundingClientRect()
-  const start=button.getBoundingClientRect()
-  const disk=document.createElement('div')
-  disk.className='flying-disk'
-  document.body.append(disk)
-  const path=disk.animate([
-   {left:start.left+start.width/2+'px',top:start.top+'px',transform:'rotate(-15deg)'},
-   {left:drive.left+drive.width/2+'px',top:drive.top+drive.height*.15+'px',transform:'scaleY(.1)',opacity:0}
-  ],{duration:470,easing:'ease-in'})
-  path.onfinish=()=>disk.remove()
- }
-
- setTimeout(()=>{
-  button.classList.remove('discovering')
-  entering=false
-  visit(section)
- },quiet.matches?0:480)
+ resetInput()
+ button.classList.add('visited','discovering')
+ setTimeout(()=>button.classList.remove('discovering'),300)
+ openSheet(section)
 }
 girl(get('identity').querySelector('canvas'),'wave',500)
 // Trace the visible edges in each room's native pixel coordinates.
@@ -146,7 +130,7 @@ stops.forEach((stop,index)=>{
  button.style.setProperty('--delay',(-index*.23)+'s')
  button.onclick=()=>{
   if(busy||open||entering)return
-  if(stop.id==='mug')coffee(get('coffee').hidden)
+  if(stop.id==='mug')coffee(true)
   else activate(button,stop.section)
  }
 })
@@ -211,7 +195,7 @@ roomHint.onclick=()=>nearby?.click()
 const stick=get('stick')
 const jumpButton=get('jump')
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
-const playing=()=>!open&&!busy&&!entering&&get('coffee').hidden
+const playing=()=>!open&&!busy&&!entering&&!get('sheet').open
 function panCamera(offset){
  pan=offset
  for(const id of ['room','desk','monitor','actors'])get(id).style.translate=offset?'0 '+offset+'px':''
@@ -423,11 +407,16 @@ function animate(t){
  requestAnimationFrame(animate)
 }
 
+let sipAt=-5000,welcomeAt
 function drawRoomCharacter(t){
+  welcomeAt??=t
   const walking=Math.abs(vx)>9||movingDepth
   const pose=t<shadesUntil?'shades':!floor?'jump':t-landed<105?'land':walking?'walk':'sit'
   tiny.style.left=Math.round(x)+'px'
   tiny.style.top=Math.round(feet-(portrait.matches?177:130))+'px'
   get('shadow').hidden=!floor
-  girl(sprite,pose,walking?walkTime:quiet.matches?0:t,dir)
+  const sip=t-sipAt
+  if(sip<1850&&!get('coffee').hidden)girl(sprite,'sip',sip,dir)
+  else if(!quiet.matches&&t-welcomeAt<1350&&pose==='sit')girl(sprite,'wave',t,dir)
+  else girl(sprite,pose,walking?walkTime:quiet.matches?0:t,dir)
 }

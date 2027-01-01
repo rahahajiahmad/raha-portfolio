@@ -15,9 +15,9 @@ const hints=['A little detective work.','Pixels I’ve carefully arranged.','Thi
 function layout(){
  const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,mobile=portrait.matches
  const [rw,rh,sx,sy,sw,sh]=mobile?[874,1799,107,645,518,378]:[1672,941,534,150,511,376]
- const scale=Math.min(Math.max(w/rw,h/rh),w/(rw*(mobile ? .92 : .97)),h/(mobile?1370:834))
+ const scale=Math.min(Math.max(w/rw,h/rh),w/(rw*(mobile ? .92 : .97)),h/(mobile?1760:834))
  const l=(w-rw*scale)/2
- const top=mobile?Math.min((h-rh*scale)/2,h-1710*scale,0):Math.min((h-rh*scale)/2,h-890*scale)
+ const top=mobile?Math.min(0,(h-rh*scale)/2):Math.min((h-rh*scale)/2,h-890*scale)
  
  const compact=mobile&&open
  desk.classList.toggle('compact',compact)
@@ -51,6 +51,7 @@ function rememberDesk(){
  if(portrait.matches&&!history.state?.workspace)history.pushState({workspace:true},'')
 }
 window.addEventListener('popstate',()=>{
+ if(sheet.open){dismissSheet(false);return}
  if(!portrait.matches||busy)return
  if(!open){
   if(history.state?.workspace)zoom(true)
@@ -108,15 +109,17 @@ function zoom(inward,quick=false){
  },delay)
 }
 monitorButton.onclick=()=>{if(!entering)zoom(true)}
+let coffeeTimer
 function coffee(visible){
+ clearTimeout(coffeeTimer)
  get('coffee').hidden=!visible
- if(visible)updateNearby()
+ tiny.classList.toggle('sipping',visible)
  get('mug').setAttribute('aria-expanded',String(visible))
- if(visible){get('chat').focus({preventScroll:true})}
+ if(visible){
+  sipAt=performance.now()
+  coffeeTimer=setTimeout(()=>coffee(false),2400)
+ }
 }
-
-get('later').onclick=()=>coffee(false)
-get('chat').onclick=()=>visit(5)
 addEventListener('keydown',e=>{if(e.key==='Escape')coffee(false)})
 get('exit').onclick=()=>zoom(false)
 function icon(name){return '<canvas width="24" height="24" data-icon="'+name+'"></canvas>'}
@@ -167,8 +170,8 @@ function create(i){
  focusWin(i)
 }
 const info={
- Sarnakh:['sarnakh-cover.jpg',"Sarnakh explores the moment a DIY repair needs expert help. I used interviews and a survey to understand that decision, then prototyped booking a technician in the same chat."],
- Kook:['kook.png',"Kook is a self-care app concept for university students. Usability testing led me to separate saved resources from new recommendations so students could find what they wanted to revisit."],
+ Sarnakh:['sarnakh-cover.jpg',"When do people give up on a DIY repair? After interviews and a survey, I prototyped a way to book a technician in the same chat."],
+ Kook:['kook.png',"Students needed to revisit self-care resources. After usability testing, I separated saved items from new recommendations."],
  'Nuvé':['cake',"Nuvé is a working prototype for ordering a custom cake. Choose a size, design each tier in 3D and see the price update as you go."],
  'Faraz Nikan':['faraz-cover.jpg',"Faraz Nikan is a school transport platform concept. Families can check route coverage and get a fare estimate before applying. Drivers and administrators have their own dashboards."],
  Peyma:['peyma-cover.jpg',"Peyma is a personal finance app concept for budgeting and saving. Its assistant lets people ask about their spending by voice or text."],
@@ -274,27 +277,28 @@ function renderResume(area){
  for(const [label,url] of resumeLinks.slice(0,4)){
   const anchor=document.createElement('a')
   anchor.href=url
-  anchor.textContent=label==='Email Raha'?'Email':label
+  anchor.textContent=url.startsWith('mailto:')?'Email':label
   if(url.startsWith('https:')){anchor.target='_blank';anchor.rel='noopener'}
   contact.append(anchor)
  }
  mobileResume.append(contact)
  mobileResume.insertAdjacentHTML('beforeend','<h2>Selected Practice Projects</h2>')
  for(const [name,description,summary,links] of [
-  ['Sarnakh','Remote repair assistance','Prototyped in-chat technician booking so users could carry the problem they had already described into the request.',resumeLinks.slice(4,6)],
+  ['Sarnakh','Remote repair assistance','Prototyped in-chat technician booking so users could carry the problem they had already described into the request.',[resumeLinks[5],resumeLinks[4]]],
   ['Nuvé','3D cake ordering','Designed a responsive cake builder with live pricing. Built the demo with AI-assisted coding and Three.js for the 3D preview.',resumeLinks.slice(6,7)],
   ['Kook','Student mental health','After usability testing, split saved resources from new recommendations so students could revisit saved content.',resumeLinks.slice(7)]
  ]){
   const entry=document.createElement('article')
   entry.innerHTML='<h3>'+name+' <span>'+description+'</span></h3><p>'+summary+'</p>'
   for(const [label,url] of links){
-   entry.insertAdjacentHTML('beforeend',link(url,label.replace(name+' ','')))
+   entry.insertAdjacentHTML('beforeend',name==='Sarnakh'&&url===resumeLinks[4][1]?prototypeLink():link(url,label.replace(name+' ','')))
   }
   mobileResume.append(entry)
  }
  mobileResume.insertAdjacentHTML('beforeend','<h2>Skills</h2><p><b>UX research</b> · Interviews, surveys, usability testing, card sorting, journey mapping<br><b>Product design</b> · Information architecture, user flows, wireframing, interaction design, design systems<br><b>Prototyping</b> · Interactive prototypes, responsive web design, AI-assisted coding<br><b>Tools</b> · Figma (Auto Layout, components, variants, variables), FigJam, Miro, Adobe Illustrator (basic)</p><h2>Education and Training</h2><p>B.Sc. in Computer Engineering · Islamic Azad University, West Tehran Branch · 2022–2026<br>ROBOTYPE, UX Design and UI Design · Melina Design School · 2026<br>Adobe Illustrator · Maktabkhooneh · 2025</p><h2>Languages</h2><p>Persian (native) · English (fluent)</p>')
  area.replaceChildren(page,mobileResume)
 }
+const aboutCopy='<h1>'+icon('about')+'Hi, I’m Raha.</h1><p>I’m a UI/UX designer who loves understanding how people think, what makes them hesitate, and what makes things feel effortless.</p><p>I enjoy the entire journey of creating a product, from asking questions and sketching ideas to designing the smallest details and bringing them to life.</p><p>Recently, I’ve been exploring how far I can take an idea on my own, from the first sketch to a working product.</p>'
 function show(i=-1,j=-1,selected=false){
  fromSelectedWork=selected
  page=i;project=j;focusWin(0)
@@ -305,12 +309,13 @@ function show(i=-1,j=-1,selected=false){
  area.innerHTML='';area.scrollTop=0
  status.textContent=i===6?'3 selected projects':i<0?'6 objects':hints[i]
  if(i===6){
- const featured=[
-  [0,0,'From DIY troubleshooting to booking a technician in the same chat'],
-  [2,0,'Building and pricing a custom cake in 3D'],
-  [0,1,'Separating saved resources after usability testing']
+ const decisions=[
+  'From DIY troubleshooting to booking a technician in the same chat',
+  'Building and pricing a custom cake in 3D',
+  'Separating saved resources after usability testing'
  ]
- for(const [section,index,decision] of featured){
+ for(const [order,[section,index]] of featured.entries()){
+  const decision=decisions[order]
   const name=sections[section].links[index][0]
   const row=add(area,icon(sections[section].icon)+name+'<small>'+decision+'</small> →',()=>show(section,index,true))
   row.className='row'
@@ -325,7 +330,7 @@ function show(i=-1,j=-1,selected=false){
  })
  }else if(item){
  const [name,desc,url]=item,[src,copy]=info[name]
- const actions=link(url,['Read Case Study','Explore the Design','Try the Cake Builder'][i])+(name==='Sarnakh'?link('https://sarnakh.vercel.app/','Try Prototype'):'')
+ const actions=link(url,['Read Case Study','Explore the Design','Try the Cake Builder'][i])+(name==='Sarnakh'?prototypeLink():'')
  const context='<div class="project-type">Personal practice project</div>'
  const text='<div>'+context+'<h1>'+name+'</h1><div class="subject">'+desc+'</div><p>'+copy+'</p></div>'
  const buttons='<div class="actions">'+actions+'</div>'
@@ -338,7 +343,7 @@ function show(i=-1,j=-1,selected=false){
  }
  else area.innerHTML=text+buttons
  }else if(i===4){
- area.innerHTML='<h1>'+icon('about')+'Hi, I’m Raha.</h1><p>I’m a UI/UX designer who loves understanding how people think, what makes them hesitate, and what makes things feel effortless.</p><p>I enjoy the entire journey of creating a product, from asking questions and sketching ideas to designing the smallest details and bringing them to life.</p><p>Recently, I’ve been exploring how far I can take an idea on my own, from the first sketch to a working product.</p>'
+ area.innerHTML=aboutCopy
  }else if(i===3){
  area.innerHTML='<h1>'+icon('about')+'Raha · Junior Product Designer</h1><p>Tehran, Iran</p><p><b>Design</b> &nbsp; User interviews, usability testing, interface design and interactive prototypes.</p><p><b>Tools</b> &nbsp; Figma and AI-assisted development.</p><p><b>Personal practice projects</b> &nbsp; Sarnakh, Nuvé and Kook.</p>'
  add(area,'View full résumé',showFullResume).className='key primary'
@@ -370,11 +375,113 @@ function showFullResume(){
  status.textContent='Résumé · 1 page'
  project=0
 }
+const sheet=get('sheet'),paper=get('paper')
+const prototypeLink=()=>'<a class="secondary" href="'+resumeLinks[4][1]+'" target="_blank" rel="noopener">Try Prototype ↗</a>'
+const featured=[[0,0],[2,0],[0,1]]
+const galleryItems=sections[1].links.filter(item=>item[2]!==profile)
+function dismissSheet(back=true){
+ if(!sheet.open)return
+ sheet.close()
+ paper.replaceChildren()
+ resetInput()
+ updateNearby()
+ if(back&&history.state?.roomSheet)history.back()
+}
+get('shut').onclick=()=>dismissSheet()
+sheet.oncancel=e=>{e.preventDefault();dismissSheet()}
+sheet.onclick=e=>{if(e.target===sheet)dismissSheet()}
+function contactButtons(skipEmail=false){
+ return '<div class="social">'+sections[5].links.slice(skipEmail?1:0).map(([name,,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+' ↗</a>').join('')+'</div>'
+}
+function study(k){
+ const [name,desc,url]=sections[0].links[k], [src,copy]=info[name]
+ return '<article><img src="'+src+'" alt="'+desc+'"><h2>'+name+'</h2><p>'+copy+'</p><div class="actions">'+link(url,'Read Case Study')+(k?'':prototypeLink())+'</div></article>'
+}
+function galleryView(index){
+ paper.innerHTML=''
+ if(index==null){
+  const grid=document.createElement('div')
+  grid.className='prints'
+  paper.append(grid)
+  galleryItems.forEach(([name,desc],k)=>add(grid,'<img src="'+info[name][0]+'" alt=""><b>'+name+'</b><small>'+desc+'</small>',()=>galleryView(k)))
+  paper.insertAdjacentHTML('beforeend','<div class="social"><span>Practice projects</span><a href="'+profile+'" target="_blank" rel="noopener">All on Behance ↗</a></div>')
+ }else{
+  const [name,,url]=galleryItems[index],[src,copy]=info[name]
+  const controls=document.createElement('div')
+  controls.className='pager'
+  add(controls,'‹ All designs',()=>galleryView())
+  add(controls,'←',()=>galleryView((index+galleryItems.length-1)%galleryItems.length)).ariaLabel='Previous design'
+  add(controls,'→',()=>galleryView((index+1)%galleryItems.length)).ariaLabel='Next design'
+  paper.append(controls)
+  paper.insertAdjacentHTML('beforeend','<img class="print" src="'+src+'" alt="'+name+'"><h2>'+name+'</h2><p>'+copy+'</p>'+link(url,'Explore the Design'))
+ }
+ paper.scrollTop=0
+ if(sheet.open)paper.querySelector('button').focus({preventScroll:true})
+}
+let localPdf
+function renderSheet(i){
+ sheet.dataset.kind=['journal','folio','lab','cv','bio','mail','work'][i]
+ get('sheetName').textContent=['Case Studies','Design Gallery','Build Lab','Résumé','About Me','Contact','Selected Work'][i]
+ paper.replaceChildren()
+ if(i===0){
+  paper.innerHTML='<div class="spread">'+study(0)+study(1)+'</div><small>Self-initiated practice projects</small>'
+ }else if(i===1)galleryView()
+ else if(i===2){
+  const [name,desc,url]=sections[2].links[0]
+  paper.innerHTML='<div class="cake-stage"><canvas class="cake" width="120" height="72" aria-label="Three-tier strawberry cake"></canvas></div><small>Personal practice project</small><h2>'+name+' · '+desc+'</h2><p>'+info[name][1]+'</p>'+link(url,'Try the Cake Builder')
+  drawCake(paper.querySelector('.cake'))
+ }else if(i===3){
+  renderResume(paper)
+  paper.insertAdjacentHTML('beforeend','<div class="social"><a href="Raha-Haji-Ahmad-CV.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div>')
+  const pdf=paper.querySelector('.social a')
+  if(pdf.protocol==='data:'){
+   if(!localPdf){
+    const bytes=Uint8Array.from(atob(pdf.href.split(',')[1]),c=>c.charCodeAt(0))
+    localPdf=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+   }
+   pdf.href=localPdf
+  }
+ }else if(i===4){
+  paper.innerHTML=aboutCopy+contactButtons()
+  paintIcons(paper)
+ }else if(i===5){
+  const email=sections[5].links[0][1]
+  paper.innerHTML='<h2>Let’s get in touch.</h2><p>I’m open to junior product design opportunities.</p><div class="address"><a href="mailto:'+email+'">'+email+'</a><button class="key" aria-live="polite">Copy email</button></div>'+contactButtons(true)
+  const copy=paper.querySelector('button')
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(email);copy.textContent='Copied!'}
+   catch{
+    const range=document.createRange()
+    range.selectNodeContents(paper.querySelector('.address a'))
+    getSelection().removeAllRanges();getSelection().addRange(range)
+    copy.textContent=document.execCommand('copy')?'Copied!':'Select & copy'
+   }
+  }
+ }else{
+  for(const [section,k] of featured){
+   const [name,desc,url]=sections[section].links[k]
+   const src=info[name][0]
+   const art=src==='cake'?'<canvas class="cake" width="120" height="72"></canvas>':'<img alt="" src="'+src+'">'
+   paper.insertAdjacentHTML('beforeend','<article>'+art+'<div><h2>'+name+'</h2><p>'+desc+'</p><a target="_blank" rel="noopener" href="'+url+'">'+(section?'Try the Cake Builder':'Read Case Study')+' ↗</a></div></article>')
+  }
+  drawCake(paper.querySelector('.cake'))
+  paper.insertAdjacentHTML('beforeend','<small>Self-initiated practice projects</small>')
+ }
+ paper.scrollTop=0
+}
+function openSheet(i){
+ if(open||busy||sheet.open)return
+ coffee(false)
+ resetInput()
+ renderSheet(i)
+ sheet.showModal()
+ updateNearby()
+ if(portrait.matches&&!history.state?.roomSheet)history.pushState({roomSheet:true},'')
+}
+
 function openQuickSection(section){
  if(open||busy||entering)return
- show(section)
- if(section===3)showFullResume()
- zoom(true,true)
+ openSheet(section)
 }
 get('closeQuickAccess').onclick=()=>{
  get('quickAccess').hidden=true
@@ -390,7 +497,7 @@ const palette=windows[1].area
 palette.innerHTML='<canvas id="paint" width="96" height="48"></canvas>'
 const pad=get('paint'),ctx=pad.getContext('2d')
 let color='#332347'
-function clearPad(){ctx.fillStyle='#fffaf0';ctx.fillRect(0,0,96,48)}
+function clearPad(){ctx.fillStyle='#fffaf0';ctx.fillRect(0,0,pad.width,pad.height)}
 clearPad()
 const sketch=document.createElement('canvas');sketch.width=32;sketch.height=38;girl(sketch)
 ctx.drawImage(sketch,30,5)
@@ -401,12 +508,24 @@ ctx.drawImage(sketch,30,5)
 palette.append(document.createElement('br'))
 add(palette,'Clear',clearPad).className='key'
 add(palette,'Save PNG',()=>{const a=document.createElement('a');a.href=pad.toDataURL();a.download='Sketch.png';a.click()}).className='key'
-windows[1].status.textContent='96 × 48 pixels'
+function fitPad(){
+ // Expand once, retaining existing strokes across device rotations.
+ if(portrait.matches&&pad.height===48){
+  const drawing=ctx.getImageData(0,0,96,48)
+  pad.height=96
+  clearPad()
+  ctx.putImageData(drawing,0,24)
+  pad.classList.add('square')
+ }
+ windows[1].status.textContent=pad.width+' × '+pad.height+' pixels'
+}
+fitPad()
+portrait.addEventListener('change',fitPad)
 pad.onpointerdown=e=>{
  pad.setPointerCapture(e.pointerId)
  const b=pad.getBoundingClientRect();let x,y
  function dab(m){
- const u=Math.floor((m.clientX-b.left)*96/b.width),v=Math.floor((m.clientY-b.top)*48/b.height)
+ const u=Math.floor((m.clientX-b.left)*pad.width/b.width),v=Math.floor((m.clientY-b.top)*pad.height/b.height)
  x??=u;y??=v;const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));ctx.fillStyle=color
  for(let k=1;k<=n;k++)ctx.fillRect(Math.round(x+(u-x)*k/n),Math.round(y+(v-y)*k/n),2,2)
  x=u;y=v
