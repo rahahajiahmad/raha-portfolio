@@ -154,13 +154,13 @@ function create(i){
  focusWin(i)
 }
 const info={
- Sarnakh:['sarnakh-cover.jpg','When something breaks at home, how do you know if you can fix it yourself? Sarnakh helps people decide when to try a repair and when to ask a professional.'],
- Kook:['kook.png','A mobile self-care experience designed around the pressures of student life. Explore the research and decisions behind the app.'],
- 'Nuvé':['cake','I designed and built a 3D cake studio with Three.js and AI-assisted coding. Customize each tier, place decorations and see the price update as you go.'],
- 'Faraz Nikan':['faraz-cover.jpg','I designed 144 responsive screens for parents, drivers and administrators. A fare estimator lets families check route coverage and costs before applying.'],
- Peyma:['peyma-cover.jpg','I designed 80 mobile screens and a 60-component design system for a budgeting app. People can ask about spending by voice or text.'],
- 'Jabeh Bazi':['jabeh-cover.jpg','A playful toy store interface that balances colorful product displays with clear navigation for shoppers.'],
- Dimora:['dimora-cover.jpg','A smart lighting dashboard that brings room controls and lighting settings into a single view.']
+ Sarnakh:['sarnakh-cover.jpg',"When a home repair gets tricky, how do you bring in a pro without explaining everything again? Sarnakh lets people go from troubleshooting to booking a technician in the same chat."],
+ Kook:['kook.png',"Where can a student turn when they feel overwhelmed? Kook makes it easier to find self-care resources and revisit what helped. Usability testing shaped how saved content and new recommendations are organized."],
+ 'Nuvé':['cake',"What would your cake look like, and how much would it cost? In Nuvé, you can build it tier by tier in 3D and see the price update as you make choices."],
+ 'Faraz Nikan':['faraz-cover.jpg',"Can a school bus pick up my child, and what will it cost? Faraz Nikan lets families check routes and estimate fares before applying, with separate dashboards for drivers and school staff."],
+ Peyma:['peyma-cover.jpg',"Where did my money go this month? Peyma combines budgeting and saving with an assistant that lets people ask about their spending by voice or text."],
+ 'Jabeh Bazi':['jabeh-cover.jpg',"A toy shop concept that gives colorful products room to stand out and keeps browsing simple."],
+ Dimora:['dimora-cover.jpg',"Dimora brings lighting controls for different rooms into one dashboard, so users can see which lights are on and adjust them room by room."]
 }
 const link=(url,label)=>'<a class="key primary" target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
 // Link rectangles in PDF points, measured from the top left of the rendered page.
@@ -219,7 +219,7 @@ function show(i=-1,j=-1){
  })
  }else if(item){
  const [name,desc,url]=item,[src,copy]=info[name]
- const actions=link(url,['Read Case Study','View Design','Design a Cake'][i])+(name==='Sarnakh'?link('https://sarnakh.vercel.app/','Try Prototype'):'')
+ const actions=link(url,['Read Case Study','Explore the Design','Try the Cake Builder'][i])+(name==='Sarnakh'?link('https://sarnakh.vercel.app/','Try Prototype'):'')
  const context='<div class="project-type">Personal practice project</div>'
  const text='<div>'+context+'<h1>'+name+'</h1><div class="subject">'+desc+'</div><p>'+copy+'</p></div>'
  const buttons='<div class="actions">'+actions+'</div>'
