@@ -1,0 +1,304 @@
+const desk=get('desk'),room=get('room'),monitorButton=get('monitor'),menu=get('menu')
+const windows={},titles=['Raha’s Workspace','Sketch.bmp — Paint','Notes.txt — Notepad'],icons=['pc','work','resume']
+function burst(){
+ for(let i=0;i<16;i++){
+ const dot=document.createElement('i')
+ dot.style.cssText='position:absolute;left:856px;top:720px;width:10px;height:10px;background:'+['#fff8b5','#ff8a87','#fff'][i%3]
+ room.append(dot)
+ dot.animate([{transform:'translate(0,0)'},{transform:'translate('+(Math.random()*200-100)+'px,-125px)'},{transform:'translate(-60px,-340px)',opacity:0}],{duration:420+i*12}).onfinish=()=>dot.remove()
+ }
+}
+let z=1,page=-1,project=-1,W,H,busy=false
+const hints=['A little detective work.','Pixels I’ve carefully arranged.','Things you can actually try.','The professional stuff.','Meet the person behind the pixels.','Let’s make something together.']
+function layout(){
+ const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,mobile=portrait.matches
+ const [rw,rh,sx,sy,sw,sh]=mobile?[874,1799,107,645,518,378]:[1672,941,534,150,511,376]
+ const scale=Math.min(Math.max(w/rw,h/rh),w/(rw*(mobile ? .92 : .97)),h/(mobile?1370:834))
+ const l=(w-rw*scale)/2
+ const top=mobile?Math.min((h-rh*scale)/2,h-1710*scale,0):Math.min((h-rh*scale)/2,h-890*scale)
+ 
+ const compact=mobile&&open
+ desk.classList.toggle('compact',compact)
+ const f=Math.min(Math.max(1,Math.min(w/1520,h/850)),w/1040,h/670)
+ W=compact?w:mobile?1040:w/f
+ H=compact?h:mobile?760:h/f
+ const screenScale=compact?1:f
+ Object.assign(desk.style,{width:W+'px',height:H+'px',transform:open?'scale('+screenScale+')':'translate('+(l+sx*scale)+'px,'+(top+sy*scale)+'px) scale('+sw*scale/W+','+sh*scale/H+')'})
+ room.style.transform=open?'scale('+w/sw+','+h/sh+') translate(-'+sx+'px,-'+sy+'px)':'translate('+l+'px,'+top+'px) scale('+scale+')'
+ Object.assign(monitorButton.style,{width:sw+'px',height:sh+'px',transform:'translate('+(l+sx*scale)+'px,'+(top+sy*scale)+'px) scale('+scale+')'})
+ const actors=get('actors')
+ actors.style.transform=room.style.transform
+ actors.style.width=rw+'px'
+ actors.style.height=rh+'px'
+ cameraScale=scale
+ cameraTop=top
+ for(const a of Object.values(windows))position(a)
+}
+function position(a){
+ if(desk.classList.contains('compact')){
+  Object.assign(a.el.style,{left:'',top:'',width:'',height:''})
+  return
+ }
+ const [u,v,k,r]=[[.525,.54,740,520],[.36,.41,592,436],[.68,.56,558,370]][a.id]
+ const width=Math.min(k,W*.64),height=Math.min(r,H-145)
+ const x=Math.max(0,Math.min(W-width,(a.x??u)*W-width/2)),y=Math.max(0,Math.min(H-height-49,(a.y??v)*H-height/2))
+ Object.assign(a.el.style,{width:width+'px',height:height+'px',left:x+'px',top:y+'px'})
+}
+function rememberDesk(){
+ if(portrait.matches&&!history.state?.workspace)history.pushState({workspace:true},'')
+}
+window.addEventListener('popstate',()=>{
+ if(!portrait.matches||busy)return
+ if(!open){
+  if(history.state?.workspace)zoom(true)
+  return
+ }
+ if(front()?.id!==0&&front())hide(front().id,true)
+ else if(page>=0)closeWin(0)
+ else {zoom(false);return}
+ rememberDesk()
+})
+function zoom(inward){
+ if(busy||inward===open)return
+ if(inward)rememberDesk()
+ else if(history.state?.workspace)history.back()
+ resetInput();panCamera(0);
+ document.body.classList.add('moving');busy=true;menu.hidden=true;takeoff=inward
+ monitorButton.hidden=true
+ coffee(false)
+ const delay=quiet.matches?0:inward?480:0
+ if(delay){
+
+ const mobile=portrait.matches
+ const dest=(mobile?370:790)-x
+ const drop=(mobile?960:460)-feet
+ const lift=0
+ sprite.style.transform='none'
+ girl(sprite,'jump',0,Math.sign(dest)||1)
+ tiny.animate([
+  {transform:'translate(-50%,'+lift+'px)'},
+  {transform:'translate(calc(-50% + '+dest*.45+'px),'+(drop*.55-110)+'px)',offset:.55},
+  {transform:'translate(calc(-50% + '+dest+'px),'+drop+'px) scale(.1)',opacity:0}
+ ],{duration:630,fill:'forwards'})
+ }
+ setTimeout(async()=>{
+ if(inward&&!quiet.matches&&!portrait.matches)burst()
+ if(portrait.matches&&!quiet.matches){
+  document.body.animate([{opacity:1,scale:1},{opacity:0,scale:inward?1.32:.86},{opacity:1,scale:1}],{duration:600,easing:'ease-in-out'})
+  await new Promise(resolve=>setTimeout(resolve,300))
+ }
+ open=inward;get('actors').hidden=open;desk.inert=true;room.inert=true;layout()
+ if(!open){tiny.getAnimations().forEach(a=>a.cancel());returnToDesk()}
+ setTimeout(()=>{
+ document.body.classList.remove("moving");busy=takeoff=false;desk.inert=!open;room.inert=open;monitorButton.hidden=open
+ if(open){const pet=document.querySelector('.pet');if(pet&&!quiet.matches)pet.animate([{transform:'translateY(-46px)'},{transform:'translateY(0)'}],{duration:280})}
+ },quiet.matches?0:portrait.matches?310:930)
+ },delay)
+}
+monitorButton.onclick=()=>{if(!entering)zoom(true)}
+function coffee(visible){
+ get('coffee').hidden=!visible
+ get('mug').setAttribute('aria-expanded',String(visible))
+ if(visible){get('chat').focus({preventScroll:true})}
+}
+
+get('later').onclick=()=>coffee(false)
+get('chat').onclick=()=>visit(5)
+addEventListener('keydown',e=>{if(e.key==='Escape')coffee(false)})
+get('exit').onclick=()=>zoom(false)
+function icon(name){return '<canvas width="24" height="24" data-icon="'+name+'"></canvas>'}
+function paintIcons(root){
+ root.querySelectorAll('[data-icon]').forEach(c=>{
+ if(c.dataset.icon==='about'){c.width=32;c.height=32;girl(c);const ctx=c.getContext('2d');ctx.drawImage(c,3,1,26,26,0,0,32,32)}
+ else drawIcon(c,c.dataset.icon)
+ })
+}
+function add(parent,html,action){
+ const el=document.createElement('button');el.innerHTML=html;el.onclick=action;parent.append(el);return el
+}
+function focusWin(i){
+ for(const a of Object.values(windows)){
+ a.el.classList.toggle('active',a.id===i)
+ a.task.classList.toggle('pressed',a.id===i)
+ }
+ if(i==null)return
+ const a=windows[i];a.el.hidden=a.task.hidden=false;a.el.style.zIndex=++z
+}
+function front(){return Object.values(windows).filter(a=>!a.el.hidden).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0]}
+function hide(i,close=false){
+ const a=windows[i];a.el.hidden=true;a.task.hidden=close;focusWin(front()?.id)
+}
+function closeWin(i){
+ if(i===0&&page>=0)show(project>=0?page:-1)
+ else hide(i,true)
+}
+function create(i){
+ const el=document.createElement('article');el.className='win'
+ el.innerHTML='<div class="title">'+icon(icons[i])+'<strong>'+titles[i]+'</strong></div>'+(i?'':'<canvas class="pet" width="32" height="38"></canvas><nav><button id="back" class="key">← Back</button><div class="path"></div></nav>')+'<div class="content"></div><div class="bar"><span></span><span>Windows 95</span></div>'
+ get('windows').append(el)
+ const task=add(get('tasks'),icon(icons[i])+['Workspace','Paint','Notes'][i],()=>front()?.id===i?hide(i):focusWin(i))
+ const a=windows[i]={id:i,el,task,area:el.querySelector('.content'),status:el.querySelector('.bar span')}
+ const title=el.firstChild
+ const maximize=()=>el.classList.toggle('max')
+ ;[()=>hide(i),maximize,()=>closeWin(i)].forEach((fn,k)=>{const b=add(title,['_','□','×'][k],fn);b.title=['Minimize','Maximize / Restore','Close'][k];b.setAttribute('aria-label',b.title)})
+ el.onpointerdown=()=>focusWin(i)
+ title.ondblclick=e=>{if(!e.target.closest('button'))maximize()}
+ title.onpointerdown=e=>{
+ if(portrait.matches||e.target.closest('button')||el.classList.contains('max'))return
+ title.setPointerCapture(e.pointerId)
+ const dx=el.offsetLeft+el.offsetWidth/2-e.clientX*W/innerWidth,dy=el.offsetTop+el.offsetHeight/2-e.clientY*H/innerHeight
+ title.onpointermove=m=>{a.x=dx/W+m.clientX/innerWidth;a.y=dy/H+m.clientY/innerHeight;position(a)}
+ title.onlostpointercapture=()=>title.onpointermove=null
+ }
+ add(get('shortcuts'),icon(icons[i])+['My Work','Paint','Notes'][i],()=>{if(!i)show();else focusWin(i)})
+ focusWin(i)
+}
+const info={
+ Sarnakh:['sarnakh-cover.jpg','When something breaks at home, how do you know if you can fix it yourself? Sarnakh helps people decide when to try a repair and when to ask a professional.'],
+ Kook:['kook.png','A mobile self-care experience designed around the pressures of student life. Explore the research and decisions behind the app.'],
+ 'Nuvé':['cake','I designed and built a 3D cake studio with Three.js and AI-assisted coding. Customize each tier, place decorations and see the price update as you go.'],
+ 'Faraz Nikan':['faraz-cover.jpg','I designed 144 responsive screens for parents, drivers and administrators. A fare estimator lets families check route coverage and costs before applying.'],
+ Peyma:['peyma-cover.jpg','I designed 80 mobile screens and a 60-component design system for a budgeting app. People can ask about spending by voice or text.'],
+ 'Jabeh Bazi':['jabeh-cover.jpg','A playful toy store interface that balances colorful product displays with clear navigation for shoppers.'],
+ Dimora:['dimora-cover.jpg','A smart lighting dashboard that brings room controls and lighting settings into a single view.']
+}
+const link=(url,label)=>'<a class="key primary" target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
+// Link rectangles in PDF points, measured from the top left of the rendered page.
+const resumeLinks = [
+  ["Email Raha", "mailto:rahahajiahmad2@gmail.com", 42, 78.0, 123.09, 13.0],
+  ["Portfolio", "https://raha-hajiahmad.vercel.app/", 181.09, 78.0, 38.38, 13.0],
+  ["LinkedIn", "https://www.linkedin.com/in/raha-hajiahmad/", 235.46, 78.0, 37.05, 13.0],
+  ["Behance", "https://www.behance.net/rahahajiahmad", 288.51, 78.0, 37.3, 13.0],
+  ["Nuv? live demo", "https://nuve-ordering-cake.vercel.app/", 508.52, 185.0, 44.75, 13.0],
+  ["Sarnakh live demo", "https://sarnakh.vercel.app/", 447.86, 245.0, 44.75, 13.0],
+  ["Sarnakh case study", "https://www.behance.net/gallery/260207969/-Sarnakh-UXUI-Case-Study", 506.62, 245.0, 46.66, 13.0],
+  ["Kook case study", "https://www.behance.net/gallery/258512745/-Case-study", 506.62, 305.0, 46.66, 13.0],
+  ["Faraz Nikan project", "https://www.behance.net/gallery/258521293/-School-Service-Website", 497.99, 365.0, 55.28, 13.0],
+  ["Peyma project", "https://www.behance.net/gallery/258279479/Peyma-", 497.99, 425.0, 55.28, 13.0]
+]
+function renderResume(area){
+ const page = document.createElement('div')
+ page.className = 'resume-page'
+ const image = document.createElement('img')
+ image.className = 'cv'
+ image.alt = 'Raha?s full UI/UX r?sum?'
+ image.src = 'cv-page.png'
+ page.append(image)
+ for(const [label, url, left, top, width, height] of resumeLinks){
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.title = label
+  anchor.setAttribute('aria-label', label)
+  if(url.startsWith('https:')){
+   anchor.target = '_blank'
+   anchor.rel = 'noopener'
+  }
+  anchor.style.left = left / 595.2756 * 100 + '%'
+  anchor.style.top = top / 841.8898 * 100 + '%'
+  anchor.style.width = width / 595.2756 * 100 + '%'
+  anchor.style.height = height / 841.8898 * 100 + '%'
+  page.append(anchor)
+ }
+ area.replaceChildren(page)
+}
+function show(i=-1,j=-1){
+ page=i;project=j;focusWin(0)
+ const {el,area,status}=windows[0],s=sections[i],item=s?.links?.[j]
+ get('back').disabled=i<0
+ el.querySelector('.path').textContent=['C:','Raha','Workspace',s?.name,item?.[0]].filter(Boolean).join('\\')
+ el.querySelector('strong').textContent=item?.[0]||['Case Studies','Design Gallery','Build Lab','Raha — System Properties','About Raha.txt','Contact'][i]||titles[0]
+ area.innerHTML='';area.scrollTop=0
+ status.textContent=i<0?'6 objects':hints[i]
+ if(!s){
+ const grid=document.createElement('div');grid.className='grid';area.append(grid)
+ sections.forEach((section,k)=>{
+ const tile=add(grid,icon(section.icon)+'<span>'+section.name+'</span>',()=>show(k))
+ tile.className='tile'
+ tile.onmouseenter=tile.onfocus=()=>status.textContent=hints[k]
+ tile.onmouseleave=tile.onblur=()=>status.textContent='6 objects'
+ })
+ }else if(item){
+ const [name,desc,url]=item,[src,copy]=info[name]
+ const actions=link(url,['Read Case Study','View Design','Design a Cake'][i])+(name==='Sarnakh'?link('https://sarnakh.vercel.app/','Try Prototype'):'')
+ const text='<div><h1>'+name+'</h1><div class="subject">'+desc+'</div><p>'+copy+'</p></div>'
+ const buttons='<div class="actions">'+actions+'</div>'
+ if(src==='cake')area.innerHTML='<canvas class="cake" width="120" height="72" aria-label="Three-tier strawberry cake"></canvas><h1>Nuvé · 3D cake studio</h1><p>'+copy+'</p>'+buttons
+ else if(src){
+ const isKook=name==='Kook'
+ const preview='<img class="'+(isKook?'':'cover')+'" alt="'+name+' project preview" src="'+src+'">'
+ const artwork=isKook?'<figure class="kook-cover">'+preview+'</figure>':preview
+ area.innerHTML='<div class="project">'+artwork+text+buttons+'</div>'
+ }
+ else area.innerHTML=text+buttons
+ }else if(i===4){
+ area.innerHTML='<h1>'+icon('about')+'Hi, I’m Raha.</h1><p>I’m a UI/UX designer who loves understanding how people think, what makes them hesitate, and what makes things feel effortless.</p><p>I enjoy the entire journey of creating a product, from asking questions and sketching ideas to designing the smallest details and bringing them to life.</p><p>Recently, I’ve been exploring how far I can take an idea on my own, from the first sketch to a working product.</p>'
+ }else if(i===3){
+ area.innerHTML='<h1>'+icon('about')+'Raha · UI/UX Designer</h1><p>Tehran, Iran</p><p><b>Design</b> &nbsp; User interviews, usability testing, interface design and interactive prototypes.</p><p><b>Tools</b> &nbsp; Figma, Three.js and AI-assisted development.</p><p><b>Selected work</b> &nbsp; Sarnakh, Kook and Nuvé.</p>'
+ add(area,'View full résumé',()=>{
+ renderResume(area)
+ area.scrollTop=0
+ status.textContent='Résumé · 1 page'
+ project=0
+ }).className='key primary'
+  add(area,'Get in Touch',()=>show(5)).className='key';status.textContent='Powered by curiosity & Ctrl+Z'
+ }else{
+ area.innerHTML='<h1>'+icon(s.icon)+s.name+'</h1>'
+ s.links.forEach(([name,desc,url],k)=>{
+ const external=i===5||url===profile
+ const row=document.createElement(external?'a':'button');row.className='row'
+ row.innerHTML=icon(i===5?s.icon:'studies')+name+'<small>'+desc+'</small>'+(external?' ↗':' →')
+ if(external){row.href=url;row.target='_blank';row.rel='noopener'}else row.onclick=()=>show(i,k)
+ area.append(row)
+ })
+ }
+ if(area.querySelector(".cake"))drawCake(area.querySelector(".cake"))
+ paintIcons(area)
+}
+;[1,2,0].forEach(create)
+get('back').onclick=()=>closeWin(0)
+windows[2].area.innerHTML='<h1>Things to do today</h1>✓ Make something useful<br><br>✓ Fix that tiny spacing issue<br><br>□ Stop moving things by 1px'
+windows[2].status.textContent='2 of 3 done'
+const palette=windows[1].area
+palette.innerHTML='<canvas id="paint" width="96" height="48"></canvas>'
+const pad=get('paint'),ctx=pad.getContext('2d')
+let color='#332347'
+function clearPad(){ctx.fillStyle='#fffaf0';ctx.fillRect(0,0,96,48)}
+clearPad()
+const sketch=document.createElement('canvas');sketch.width=32;sketch.height=38;girl(sketch)
+ctx.drawImage(sketch,30,5)
+;[color,'#ff6769','#ffb932','#499577','#3674e1','#9756bf','#fffaf0'].forEach((v,i)=>{
+ const b=add(palette,'',()=>{palette.querySelector('.selected')?.classList.remove('selected');b.classList.add('selected');color=v})
+ b.className='swatch'+(!i?' selected':'');b.style.background=v;b.title='Ink '+v
+})
+palette.append(document.createElement('br'))
+add(palette,'Clear',clearPad).className='key'
+add(palette,'Save PNG',()=>{const a=document.createElement('a');a.href=pad.toDataURL();a.download='Sketch.png';a.click()}).className='key'
+windows[1].status.textContent='96 × 48 pixels'
+pad.onpointerdown=e=>{
+ pad.setPointerCapture(e.pointerId)
+ const b=pad.getBoundingClientRect();let x,y
+ function dab(m){
+ const u=Math.floor((m.clientX-b.left)*96/b.width),v=Math.floor((m.clientY-b.top)*48/b.height)
+ x??=u;y??=v;const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));ctx.fillStyle=color
+ for(let k=1;k<=n;k++)ctx.fillRect(Math.round(x+(u-x)*k/n),Math.round(y+(v-y)*k/n),2,2)
+ x=u;y=v
+ }
+ dab(e);pad.onpointermove=dab;pad.onlostpointercapture=()=>pad.onpointermove=null
+}
+get('start').innerHTML=icon('pc')+' Start'
+get('start').onclick=()=>menu.hidden=!menu.hidden
+sections.forEach((s,i)=>add(menu,icon(s.icon)+' '+s.name,()=>{show(i);menu.hidden=true}))
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start,#menu'))menu.hidden=true})
+addEventListener('keydown',e=>{
+ if(busy)return
+ if(!open&&e.key==='Enter'&&document.activeElement===document.body)monitorButton.click()
+ if(open&&e.key==='Escape'){
+ if(!menu.hidden)menu.hidden=true
+ else if(front())closeWin(front().id)
+ else zoom(false)
+ }
+})
+function tick(){document.querySelector('time').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+tick();setInterval(tick,10000)
+show();paintIcons(desk);layout();addEventListener('resize',layout)
+requestAnimationFrame(animate)

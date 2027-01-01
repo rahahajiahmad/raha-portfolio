@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows 95 • Raha’s Workspace</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div id="room">
+<button id="blinds" aria-label="Toggle evening light" aria-pressed="false"></button><div class="led"></div>
+
+<button id="books" data-hint="Case Studies"></button>
+<button id="artwork" data-hint="Design Gallery"></button>
+<button id="tower" data-hint="Build Lab"></button>
+<button id="letter" data-hint="Contact"></button>
+<button id="disk" aria-label="Open resume" data-hint="View résumé"></button>
+<button id="mug" aria-label="Coffee break" aria-expanded="false" data-hint="Coffee break"></button>
+<aside id="coffee" hidden>Let’s talk over coffee! <b>♥</b><br><button id="chat" class="key">Contact me</button> <button class="key" id="later">Later</button></aside><button id="identity" data-hint="About Me"><canvas width="32" height="38"></canvas><span>Raha</span></button>
+
+</div>
+<button id="monitor" aria-label="Explore Raha’s workspace"><span><i></i>Explore</span></button>
+<div id="actors"><div id="tiny" aria-hidden="true"><span id="shadow"></span><canvas width="32" height="38"></canvas></div></div>
+<div id="controls">
+ <div id="stick" role="group" aria-label="Move Raha"><span></span></div>
+ <div id="guide">Drag or use arrows to move &nbsp; &bull; &nbsp; Click the desk or press Space to jump</div>
+ <button id="useItem" hidden></button>
+ <button id="jump" aria-label="Jump">Jump</button>
+</div>
+<main id="desk" inert>
+<div id="shortcuts"></div>
+<section id="windows"></section>
+<div id="menu" hidden></div>
+<footer><button id="start">Start</button><div id="tasks"></div><button id="exit">↩ Room</button><time></time></footer>
+</main>
+<script src="art.js"></script><script src="links.js"></script><script src="girl.js"></script><script src="app.js"></script>
+</body></html>
