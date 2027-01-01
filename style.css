@@ -306,6 +306,6 @@ body:not(.portrait) #room{
 .resume-mobile h2{font-size:26px;color:#52437e;margin:22px 0 9px}
 .resume-mobile article{padding:12px 0;border-bottom:1px solid #d8cbbd}
 .resume-mobile h3{font-size:25px;margin:0}
-.resume-mobile h3 span{display:block;font:14px/1.4 S,sans-serif}
+.resume-mobile h3 span{display:inline-block;vertical-align:middle;margin-left:6px;padding-left:8px;border-left:1px solid #8f86a4;font:13px/1.4 S,sans-serif}
 .resume-mobile .actions a{font-size:19px;text-decoration:underline;min-height:38px;align-content:center}
 .resume-mobile article .key{margin:0 6px 4px 0;text-transform:capitalize}
