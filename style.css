@@ -497,3 +497,25 @@ body :is(#paper,.content) .resume-mobile .actions a{margin:0}
 .brew.wide{mask-image:linear-gradient(transparent 20%,black 25%,black)}
 .brew.tall{mask-image:linear-gradient(transparent 17%,black 24%,black)}
 .leaf{mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent),linear-gradient(transparent,#000 13% 87%,transparent);mask-composite:intersect}
+
+/* A pair of staggered wisps behind the room controls and character. */
+@media(prefers-reduced-motion:no-preference){
+ .scenery:before,.scenery:after{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  left:282px;top:584px;width:13px;height:32px;
+  background:#fff5de;opacity:0;
+  clip-path:polygon(30% 0,65% 0,65% 18%,100% 18%,100% 48%,65% 48%,65% 62%,35% 62%,35% 84%,65% 84%,65% 100%,30% 100%,30% 92%,0 92%,0 54%,30% 54%,30% 40%,65% 40%,65% 26%,30% 26%);
+  animation:coffee-vapor 3.8s linear infinite
+ }
+ .scenery:after{margin-left:22px;animation-delay:-1.9s;scale:-1 1}
+ .portrait .scenery:before,.portrait .scenery:after{left:82px;top:1182px}
+ @keyframes coffee-vapor{
+  0%{transform:translate(0,2px) scale(.7);opacity:0}
+  28%{opacity:.54}
+  52%{transform:translate(4px,-15px);opacity:.39}
+  100%{transform:translate(-3px,-40px) scale(1.12);opacity:0}
+ }
+ body:has(#sheet[open],#monitor[hidden],#mug.nearby,.sipping) .scenery::before,
+ body:has(#sheet[open],#monitor[hidden],#mug.nearby,.sipping) .scenery::after{display:none}
+}
+
