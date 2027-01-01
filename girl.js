@@ -164,7 +164,6 @@ let queuedJump=false
 let cameraScale=1,cameraTop=0,pan=0,stickId=null,drag=null,ignoreClick=false
 const pressed=new Set()
 const axis={x:0,y:0}
-const useItem=get('useItem')
 const roomHint=get('roomHint')
 const touchRoom=matchMedia('(pointer: coarse), (max-aspect-ratio: 1/1)')
 let nearby=null
@@ -173,11 +172,10 @@ function positionRoomHint(){
  if(roomHint.hidden||!nearby)return
  const anchor=nearby.getBoundingClientRect()
  const low=get('quickAccess').getBoundingClientRect().bottom+8
- const high=get('controls').getBoundingClientRect().top-8
+ const high=document.documentElement.clientHeight-8
  const w=roomHint.offsetWidth,h=roomHint.offsetHeight
  const center=anchor.left+anchor.width/2
- const above=anchor.top-h-8
- const top=above>=low?above:anchor.bottom+8
+ const top=anchor.top+(anchor.height-h)/2
  roomHint.style.left=clamp(center-w/2,8,document.documentElement.clientWidth-w-8)+'px'
  roomHint.style.top=clamp(top,low,Math.max(low,high-h))+'px'
 }
@@ -205,13 +203,11 @@ function updateNearby(){
  nearby?.classList.remove('nearby')
  nearby=closest
  nearby?.classList.add('nearby')
- useItem.hidden=!nearby
- useItem.textContent=nearby?.dataset.hint||''
  roomHint.hidden=!nearby||!touchRoom.matches
- roomHint.textContent=useItem.textContent
+ roomHint.textContent=nearby?.dataset.hint||''
  positionRoomHint()
 }
-useItem.onclick=()=>nearby?.click()
+roomHint.onclick=()=>nearby?.click()
 const stick=get('stick')
 const jumpButton=get('jump')
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
