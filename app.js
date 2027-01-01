@@ -166,10 +166,10 @@ const link=(url,label)=>'<a class="key primary" target="_blank" rel="noopener" h
 // Link rectangles in PDF points, measured from the top left of the rendered page.
 const resumeLinks = [
   ["Email Raha", "mailto:rahahajiahmad2@gmail.com", 42, 78.0, 123.09, 13.0],
-  ["Portfolio", "https://raha-hajiahmad.vercel.app/", 181.09, 78.0, 38.38, 13.0],
+  ["Portfolio", "https://raha-portfolio-three.vercel.app/", 181.09, 78.0, 38.38, 13.0],
   ["LinkedIn", "https://www.linkedin.com/in/raha-hajiahmad/", 235.46, 78.0, 37.05, 13.0],
   ["Behance", "https://www.behance.net/rahahajiahmad", 288.51, 78.0, 37.3, 13.0],
-  ["Nuv? live demo", "https://nuve-ordering-cake.vercel.app/", 508.52, 185.0, 44.75, 13.0],
+  ["Nuvé live demo", "https://nuve-ordering-cake.vercel.app/", 508.52, 185.0, 44.75, 13.0],
   ["Sarnakh live demo", "https://sarnakh.vercel.app/", 447.86, 245.0, 44.75, 13.0],
   ["Sarnakh case study", "https://www.behance.net/gallery/260207969/-Sarnakh-UXUI-Case-Study", 506.62, 245.0, 46.66, 13.0],
   ["Kook case study", "https://www.behance.net/gallery/258512745/-Case-study", 506.62, 305.0, 46.66, 13.0],
@@ -181,7 +181,7 @@ function renderResume(area){
  page.className = 'resume-page'
  const image = document.createElement('img')
  image.className = 'cv'
- image.alt = 'Raha?s full UI/UX r?sum?'
+ image.alt = 'Raha’s full UI/UX résumé'
  image.src = 'cv-page.png'
  page.append(image)
  for(const [label, url, left, top, width, height] of resumeLinks){
@@ -220,9 +220,10 @@ function show(i=-1,j=-1){
  }else if(item){
  const [name,desc,url]=item,[src,copy]=info[name]
  const actions=link(url,['Read Case Study','View Design','Design a Cake'][i])+(name==='Sarnakh'?link('https://sarnakh.vercel.app/','Try Prototype'):'')
- const text='<div><h1>'+name+'</h1><div class="subject">'+desc+'</div><p>'+copy+'</p></div>'
+ const context='<div class="project-type">Personal practice project</div>'
+ const text='<div>'+context+'<h1>'+name+'</h1><div class="subject">'+desc+'</div><p>'+copy+'</p></div>'
  const buttons='<div class="actions">'+actions+'</div>'
- if(src==='cake')area.innerHTML='<canvas class="cake" width="120" height="72" aria-label="Three-tier strawberry cake"></canvas><h1>Nuvé · 3D cake studio</h1><p>'+copy+'</p>'+buttons
+ if(src==='cake')area.innerHTML='<canvas class="cake" width="120" height="72" aria-label="Three-tier strawberry cake"></canvas>'+context+'<h1>Nuvé · 3D cake studio</h1><p>'+copy+'</p>'+buttons
  else if(src){
  const isKook=name==='Kook'
  const preview='<img class="'+(isKook?'':'cover')+'" alt="'+name+' project preview" src="'+src+'">'
@@ -233,7 +234,7 @@ function show(i=-1,j=-1){
  }else if(i===4){
  area.innerHTML='<h1>'+icon('about')+'Hi, I’m Raha.</h1><p>I’m a UI/UX designer who loves understanding how people think, what makes them hesitate, and what makes things feel effortless.</p><p>I enjoy the entire journey of creating a product, from asking questions and sketching ideas to designing the smallest details and bringing them to life.</p><p>Recently, I’ve been exploring how far I can take an idea on my own, from the first sketch to a working product.</p>'
  }else if(i===3){
- area.innerHTML='<h1>'+icon('about')+'Raha · UI/UX Designer</h1><p>Tehran, Iran</p><p><b>Design</b> &nbsp; User interviews, usability testing, interface design and interactive prototypes.</p><p><b>Tools</b> &nbsp; Figma, Three.js and AI-assisted development.</p><p><b>Selected work</b> &nbsp; Sarnakh, Kook and Nuvé.</p>'
+ area.innerHTML='<h1>'+icon('about')+'Raha · UI/UX Designer</h1><p>Tehran, Iran</p><p><b>Design</b> &nbsp; User interviews, usability testing, interface design and interactive prototypes.</p><p><b>Tools</b> &nbsp; Figma, Three.js and AI-assisted development.</p><p><b>Personal practice projects</b> &nbsp; Sarnakh, Kook and Nuvé.</p>'
  add(area,'View full résumé',()=>{
  renderResume(area)
  area.scrollTop=0
@@ -243,6 +244,16 @@ function show(i=-1,j=-1){
   add(area,'Get in Touch',()=>show(5)).className='key';status.textContent='Powered by curiosity & Ctrl+Z'
  }else{
  area.innerHTML='<h1>'+icon(s.icon)+s.name+'</h1>'
+ if(i<3){
+  const note=document.createElement('p')
+  note.className='practice-note'
+  note.textContent=[
+   'I created both case studies to practice UX research and design.',
+   'I created these personal projects to practice interface design.',
+   'I built this demo to practice turning a design into a working product.'
+  ][i]
+  area.append(note)
+ }
  s.links.forEach(([name,desc,url],k)=>{
  const external=i===5||url===profile
  const row=document.createElement(external?'a':'button');row.className='row'

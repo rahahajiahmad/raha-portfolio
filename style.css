@@ -269,3 +269,9 @@ body:not(.portrait) #room{
  box-shadow:inset 0 -4px #d49b65,0 3px #361e39;touch-action:manipulation}
  #controls{touch-action:none;user-select:none}
 }
+
+.project-type{font:600 15px/1.4 S,sans-serif;color:#52437e;margin-bottom:5px}
+.practice-note{font-size:16px;line-height:1.4;color:#52437e;margin:6px 0 12px}
+.content:has(.practice-note) .row{padding-block:7px}
+.content:has(.project-type) .cake{height:clamp(110px,20vh,166px)}
+.compact .project .cover{max-height:clamp(140px,24vh,235px)} .compact .project{gap:12px}
