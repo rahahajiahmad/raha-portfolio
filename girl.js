@@ -255,7 +255,7 @@ function drop(){
 }
 const directions={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down'}
 addEventListener('keydown',e=>{
- if(!playing()||e.ctrlKey||e.altKey||e.metaKey)return
+ if(!playing()||e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('#quickAccess'))return
  const direction=directions[e.code]
  if(!direction&&e.code!=='Space')return
  e.preventDefault()

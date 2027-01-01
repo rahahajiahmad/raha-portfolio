@@ -285,3 +285,18 @@ body:not(.portrait) #room{
  75%{transform:translateY(-5px) scale(.99,1.01)}
 }
 @media(prefers-reduced-motion:reduce){.cake{animation:none}}
+#quickAccess{
+ position:fixed;z-index:4;top:max(12px,env(safe-area-inset-top));left:14px;
+ color:#fff2d8;background:#302042f5;border:2px solid #f7c77b;
+ box-shadow:4px 4px #271831a0;padding:9px 12px 11px;
+}
+#monitor[hidden]~#quickAccess{display:none}
+#quickAccess h1{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-size:28px}
+#quickAccess h1 span{font-size:19px}
+#quickAccess>div{display:flex;gap:7px}
+#quickAccess button{font-size:20px;min-height:38px;padding:4px 10px;background:#ffd489;color:#352344;box-shadow:inset 0 -3px #b77852}
+#quickAccess button+button{background:#fff1d6;box-shadow:inset 0 -3px #c09c9a}
+#quickAccess button:hover{filter:brightness(1.1)}
+.portrait #quickAccess{top:max(7px,env(safe-area-inset-top));left:8px;padding:5px 8px 7px}
+.portrait #quickAccess h1{font-size:24px;margin-bottom:3px}
+.portrait #quickAccess button{min-height:44px;font-size:19px}

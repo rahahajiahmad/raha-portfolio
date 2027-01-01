@@ -10,6 +10,7 @@ function burst(){
 }
 let z=1,page=-1,project=-1,W,H,busy=false
 let roomEntryAnimation=null
+let fromSelectedWork=false
 const hints=['A little detective work.','Pixels I’ve carefully arranged.','Things you can actually try.','The professional stuff.','Meet the person behind the pixels.','Let’s make something together.']
 function layout(){
  const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,mobile=portrait.matches
@@ -59,7 +60,7 @@ window.addEventListener('popstate',()=>{
  else {zoom(false);return}
  rememberDesk()
 })
-function zoom(inward){
+function zoom(inward,quick=false){
  if(busy||inward===open)return
  if(inward)rememberDesk()
  else if(history.state?.workspace)history.back()
@@ -67,7 +68,8 @@ function zoom(inward){
  document.body.classList.add('moving');busy=true;menu.hidden=true;takeoff=inward
  monitorButton.hidden=true
  coffee(false)
- const delay=quiet.matches?0:inward?480:0
+ const instant=quick||quiet.matches
+ const delay=instant?0:inward?480:0
  if(delay){
 
  const mobile=portrait.matches
@@ -83,8 +85,8 @@ function zoom(inward){
  ],{duration:630,fill:'forwards'})
  }
  setTimeout(async()=>{
- if(inward&&!quiet.matches&&!portrait.matches)burst()
- if(portrait.matches&&!quiet.matches){
+ if(inward&&!instant&&!portrait.matches)burst()
+ if(portrait.matches&&!instant){
   document.body.animate([{opacity:1,scale:1},{opacity:0,scale:inward?1.32:.86},{opacity:1,scale:1}],{duration:600,easing:'ease-in-out'})
   await new Promise(resolve=>setTimeout(resolve,300))
  }
@@ -101,7 +103,7 @@ function zoom(inward){
  setTimeout(()=>{
  document.body.classList.remove("moving");busy=takeoff=false;desk.inert=!open;room.inert=open;monitorButton.hidden=open
  if(open){const pet=document.querySelector('.pet');if(pet&&!quiet.matches)pet.animate([{transform:'translateY(-46px)'},{transform:'translateY(0)'}],{duration:280})}
- },quiet.matches?0:portrait.matches?310:930)
+ },instant?0:portrait.matches?310:930)
  },delay)
 }
 monitorButton.onclick=()=>{if(!entering)zoom(true)}
@@ -138,7 +140,7 @@ function hide(i,close=false){
  const a=windows[i];a.el.hidden=true;a.task.hidden=close;focusWin(front()?.id)
 }
 function closeWin(i){
- if(i===0&&page>=0)show(project>=0?page:-1)
+ if(i===0&&page>=0)show(fromSelectedWork?6:project>=0?page:-1)
  else hide(i,true)
 }
 function create(i){
@@ -174,16 +176,70 @@ const info={
 const link=(url,label)=>'<a class="key primary" target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
 // Link rectangles in PDF points, measured from the top left of the rendered page.
 const resumeLinks = [
-  ["Email Raha", "mailto:rahahajiahmad2@gmail.com", 42, 78.0, 123.09, 13.0],
-  ["Portfolio", "https://raha-portfolio-three.vercel.app/", 181.09, 78.0, 38.38, 13.0],
-  ["LinkedIn", "https://www.linkedin.com/in/raha-hajiahmad/", 235.46, 78.0, 37.05, 13.0],
-  ["Behance", "https://www.behance.net/Raha-Hajiahmad", 288.51, 78.0, 37.3, 13.0],
-  ["Nuvé live demo", "https://nuve-ordering-cake.vercel.app/", 508.52, 185.0, 44.75, 13.0],
-  ["Sarnakh live demo", "https://sarnakh.vercel.app/", 447.86, 245.0, 44.75, 13.0],
-  ["Sarnakh case study", "https://www.behance.net/gallery/260207969/-Sarnakh-UXUI-Case-Study", 506.62, 245.0, 46.66, 13.0],
-  ["Kook case study", "https://www.behance.net/gallery/258512745/-Case-study", 506.62, 305.0, 46.66, 13.0],
-  ["Faraz Nikan project", "https://www.behance.net/gallery/258521293/-School-Service-Website", 497.99, 365.0, 55.28, 13.0],
-  ["Peyma project", "https://www.behance.net/gallery/258279479/Peyma-", 497.99, 425.0, 55.28, 13.0]
+ [
+  "rahahajiahmad2@gmail.com",
+  "mailto:rahahajiahmad2@gmail.com",
+  42,
+  90,
+  135.35,
+  13
+ ],
+ [
+  "Portfolio",
+  "https://raha-portfolio-three.vercel.app/",
+  195.35,
+  90,
+  41.11,
+  13
+ ],
+ [
+  "LinkedIn",
+  "https://www.linkedin.com/in/raha-hajiahmad/",
+  254.46,
+  90,
+  41.12,
+  13
+ ],
+ [
+  "Behance",
+  "https://www.behance.net/Raha-Hajiahmad",
+  313.58,
+  90,
+  41.68,
+  13
+ ],
+ [
+  "Sarnakh live demo",
+  "https://sarnakh.vercel.app/",
+  503.82,
+  223,
+  49.46,
+  13
+ ],
+ [
+  "Sarnakh case study",
+  "https://www.behance.net/gallery/260207969/-Sarnakh-UXUI-Case-Study",
+  436.47,
+  223,
+  53.35,
+  13
+ ],
+ [
+  "Nuvé live demo",
+  "https://nuve-ordering-cake.vercel.app/",
+  503.82,
+  295,
+  49.46,
+  13
+ ],
+ [
+  "Kook case study",
+  "https://www.behance.net/gallery/258512745/-Case-study",
+  499.93,
+  367,
+  53.35,
+  13
+ ]
 ]
 function renderResume(area){
  const page = document.createElement('div')
@@ -210,15 +266,27 @@ function renderResume(area){
  }
  area.replaceChildren(page)
 }
-function show(i=-1,j=-1){
+function show(i=-1,j=-1,selected=false){
+ fromSelectedWork=selected
  page=i;project=j;focusWin(0)
  const {el,area,status}=windows[0],s=sections[i],item=s?.links?.[j]
  get('back').disabled=i<0
- el.querySelector('.path').textContent=['C:','Raha','Workspace',s?.name,item?.[0]].filter(Boolean).join('\\')
- el.querySelector('strong').textContent=item?.[0]||['Case Studies','Design Gallery','Build Lab','Raha — System Properties','About Raha.txt','Contact'][i]||titles[0]
+ el.querySelector('.path').textContent=['C:','Raha','Workspace',i===6?'Selected Work':s?.name,item?.[0]].filter(Boolean).join('\\')
+ el.querySelector('strong').textContent=item?.[0]||['Case Studies','Design Gallery','Build Lab','Raha — System Properties','About Raha.txt','Contact','Selected Work'][i]||titles[0]
  area.innerHTML='';area.scrollTop=0
- status.textContent=i<0?'6 objects':hints[i]
- if(!s){
+ status.textContent=i===6?'3 selected projects':i<0?'6 objects':hints[i]
+ if(i===6){
+ const featured=[
+  [0,0,'Booking a repair expert in the same chat'],
+  [2,0,'Building and pricing a custom cake in 3D'],
+  [0,1,'Making saved self-care resources easier to find']
+ ]
+ for(const [section,index,decision] of featured){
+  const name=sections[section].links[index][0]
+  const row=add(area,icon(sections[section].icon)+name+'<small>'+decision+'</small> →',()=>show(section,index,true))
+  row.className='row'
+ }
+ }else if(!s){
  const grid=document.createElement('div');grid.className='grid';area.append(grid)
  sections.forEach((section,k)=>{
  const tile=add(grid,icon(section.icon)+'<span>'+section.name+'</span>',()=>show(k))
@@ -243,13 +311,8 @@ function show(i=-1,j=-1){
  }else if(i===4){
  area.innerHTML='<h1>'+icon('about')+'Hi, I’m Raha.</h1><p>I’m a UI/UX designer who loves understanding how people think, what makes them hesitate, and what makes things feel effortless.</p><p>I enjoy the entire journey of creating a product, from asking questions and sketching ideas to designing the smallest details and bringing them to life.</p><p>Recently, I’ve been exploring how far I can take an idea on my own, from the first sketch to a working product.</p>'
  }else if(i===3){
- area.innerHTML='<h1>'+icon('about')+'Raha · UI/UX Designer</h1><p>Tehran, Iran</p><p><b>Design</b> &nbsp; User interviews, usability testing, interface design and interactive prototypes.</p><p><b>Tools</b> &nbsp; Figma, Three.js and AI-assisted development.</p><p><b>Personal practice projects</b> &nbsp; Sarnakh, Kook and Nuvé.</p>'
- add(area,'View full résumé',()=>{
- renderResume(area)
- area.scrollTop=0
- status.textContent='Résumé · 1 page'
- project=0
- }).className='key primary'
+ area.innerHTML='<h1>'+icon('about')+'Raha · Junior Product Designer</h1><p>Tehran, Iran</p><p><b>Design</b> &nbsp; User interviews, usability testing, interface design and interactive prototypes.</p><p><b>Tools</b> &nbsp; Figma, Three.js and AI-assisted development.</p><p><b>Personal practice projects</b> &nbsp; Sarnakh, Nuvé and Kook.</p>'
+ add(area,'View full résumé',showFullResume).className='key primary'
   add(area,'Get in Touch',()=>show(5)).className='key';status.textContent='Powered by curiosity & Ctrl+Z'
  }else{
  area.innerHTML='<h1>'+icon(s.icon)+s.name+'</h1>'
@@ -271,6 +334,21 @@ function show(i=-1,j=-1){
  paintIcons(area)
 }
 ;[1,2,0].forEach(create)
+function showFullResume(){
+ const {area,status}=windows[0]
+ renderResume(area)
+ area.scrollTop=0
+ status.textContent='Résumé · 1 page'
+ project=0
+}
+function openQuickSection(section){
+ if(open||busy||entering)return
+ show(section)
+ if(section===3)showFullResume()
+ zoom(true,true)
+}
+get('selectedWork').onclick=()=>openQuickSection(6)
+get('quickResume').onclick=()=>openQuickSection(3)
 get('back').onclick=()=>closeWin(0)
 windows[2].area.innerHTML='<h1>Things to do today</h1>✓ Make something useful<br><br>✓ Fix that tiny spacing issue<br><br>□ Stop moving things by 1px'
 windows[2].status.textContent='2 of 3 done'
