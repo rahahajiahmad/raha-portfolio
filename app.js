@@ -507,7 +507,23 @@ ctx.drawImage(sketch,30,5)
 })
 palette.append(document.createElement('br'))
 add(palette,'Clear',clearPad).className='key'
-add(palette,'Save PNG',()=>{const a=document.createElement('a');a.href=pad.toDataURL();a.download='Sketch.png';a.click()}).className='key'
+function saveSketch(){
+ const a=document.createElement('a')
+ a.href=pad.toDataURL()
+ a.download='Sketch.png'
+ a.click()
+}
+// Some touch browsers suppress the click immediately after a drawing gesture.
+let lastTouchSave=-Infinity
+const saveButton=add(palette,'Save PNG',()=>{
+ if(performance.now()-lastTouchSave>600)saveSketch()
+})
+saveButton.className='key'
+saveButton.onpointerup=e=>{
+ if(e.pointerType!=='touch'||!e.isPrimary||document.elementFromPoint(e.clientX,e.clientY)!==saveButton)return
+ lastTouchSave=performance.now()
+ saveSketch()
+}
 function fitPad(){
  // Expand once, retaining existing strokes across device rotations.
  if(portrait.matches&&pad.height===48){
